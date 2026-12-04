@@ -234,9 +234,9 @@ reaproveitadas, mas **o código é novo** — nada foi copiado ou colado:
 | ToDo2 | **Órbita** → módulo de Agenda |
 | Cadastro.NET | **Cifra** → módulo de Identidade |
 | Academia.NET | **Campus** → módulo Acadêmico |
-| UniApp-StudyHub | **Ágora** → módulo de Grupos |
+| UniApp-StudyHub | **Ágora** → módulos Marketplace e Grupos |
 | APOO-Desafio | **Banca** → módulo de Avaliação |
-| Desafio-POO-60 | **Forja** → módulo de Marketplace |
+| Desafio-POO-60 | **Forja** → fundamentos de POO dos seis módulos |
 
 ## Roadmap
 
