@@ -1,0 +1,15 @@
+.git
+.gitignore
+.gitattributes
+.vs
+.vscode
+.idea
+**/bin
+**/obj
+**/TestResults
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/node_modules
+README.md
+docs

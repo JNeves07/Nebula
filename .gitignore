@@ -1,0 +1,32 @@
+# Build e artefatos
+bin/
+obj/
+out/
+publish/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Banco local e dados de runtime
+*.db
+*.db-shm
+*.db-wal
+nebula.db*
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.swp
+
+# SO
+.DS_Store
+Thumbs.db
+
+# Logs e cobertura
+logs/
+*.log
+coverage/
+coverage.*
+TestResults/

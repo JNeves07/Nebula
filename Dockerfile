@@ -1,0 +1,25 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+
+COPY global.json ./
+COPY Nebula.slnx ./
+COPY src/Nebula.Domain/Nebula.Domain.csproj src/Nebula.Domain/
+COPY src/Nebula.Application/Nebula.Application.csproj src/Nebula.Application/
+COPY src/Nebula.Infrastructure/Nebula.Infrastructure.csproj src/Nebula.Infrastructure/
+COPY src/Nebula.Api/Nebula.Api.csproj src/Nebula.Api/
+RUN dotnet restore src/Nebula.Api/Nebula.Api.csproj
+
+COPY src/ src/
+RUN dotnet publish src/Nebula.Api/Nebula.Api.csproj -c Release -o /app --no-restore
+
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+WORKDIR /app
+ENV ASPNETCORE_URLS=http://+:8080 \
+    ASPNETCORE_ENVIRONMENT=Production \
+    ConnectionStrings__Default="Data Source=/data/nebula.db"
+RUN mkdir -p /data && chown -R $APP_UID /data
+USER $APP_UID
+COPY --from=build /app .
+VOLUME ["/data"]
+EXPOSE 8080
+ENTRYPOINT ["dotnet", "Nebula.Api.dll"]

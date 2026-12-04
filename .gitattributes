@@ -1,0 +1,13 @@
+* text=auto eol=lf
+
+*.slnx text eol=lf
+*.csproj text eol=lf
+*.props text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+Dockerfile text eol=lf
+*.sh text eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary

@@ -1,0 +1,78 @@
+@host = http://localhost:5080
+@token = COLE_O_ACCESS_TOKEN_AQUI
+
+### Health
+GET {{host}}/health
+
+### Login (aluno)
+# @name login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "aluno@nebula.dev",
+  "password": "Nebula@123"
+}
+
+### Conta atual
+GET {{host}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### Dashboard
+GET {{host}}/api/dashboard
+Authorization: Bearer {{token}}
+
+### Disciplinas
+GET {{host}}/api/academic/courses
+Authorization: Bearer {{token}}
+
+### Minhas matrículas
+GET {{host}}/api/academic/enrollments/me
+Authorization: Bearer {{token}}
+
+### Marketplace — busca
+GET {{host}}/api/marketplace/listings?page=1&pageSize=10
+Authorization: Bearer {{token}}
+
+### Marketplace — criar anúncio
+POST {{host}}/api/marketplace/listings
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Livro de Algoritmos",
+  "description": "Material em bom estado para a disciplina de Estruturas de Dados.",
+  "kind": "Sale",
+  "condition": "Good",
+  "price": 49.9,
+  "category": "Computação"
+}
+
+### Grupos de estudo
+GET {{host}}/api/groups
+Authorization: Bearer {{token}}
+
+### Agenda
+GET {{host}}/api/agenda/tasks
+Authorization: Bearer {{token}}
+
+### Agenda — criar tarefa
+POST {{host}}/api/agenda/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Revisar relatório do projeto",
+  "notes": "Conferir a seção de metodologia.",
+  "priority": "High",
+  "category": "Pesquisa",
+  "dueAt": "2026-12-15T18:00:00Z"
+}
+
+### Avaliação — minhas propostas
+GET {{host}}/api/evaluation/proposals/mine
+Authorization: Bearer {{token}}
+
+### Avaliação — meus relatórios
+GET {{host}}/api/evaluation/reports/mine
+Authorization: Bearer {{token}}
