@@ -132,6 +132,19 @@ docker compose up --build
 A API fica em `http://localhost:8080`, com o banco no volume `nebula-data`.
 Defina `JWT_KEY` no ambiente para trocar a chave de assinatura.
 
+### Deploy na Render (grátis)
+
+O repositório inclui um [`render.yaml`](render.yaml) pronto para o plano free
+da Render. O botão abaixo cria o serviço, gera a chave JWT e configura a URL
+HTTPS automaticamente:
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/JNeves07/Nebula)
+
+Depois do deploy a API responde em `https://nebula-jneves.onrender.com`
+(ou no subdomínio `*.onrender.com` que a Render atribuir). No plano free a
+instância hiberna após inatividade e o SQLite é recriado com os dados de
+demonstração a cada reinício.
+
 ## Contas de demonstração
 
 Senha para todas: `Nebula@123`
@@ -205,6 +218,7 @@ Nebula/
 │  └─ Nebula.Tests/           # domínio + integração
 ├─ Dockerfile
 ├─ docker-compose.yml
+├─ render.yaml
 └─ Nebula.slnx
 ```
 

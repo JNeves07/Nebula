@@ -22,4 +22,4 @@ USER $APP_UID
 COPY --from=build /app .
 VOLUME ["/data"]
 EXPOSE 8080
-ENTRYPOINT ["dotnet", "Nebula.Api.dll"]
+ENTRYPOINT ["sh", "-c", "exec dotnet Nebula.Api.dll --urls http://+:${PORT:-8080}"]

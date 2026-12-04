@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: nebula-jneves
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      # Render não oferece disco persistente no plano free: o SQLite é
+      # recriado e repopulado pelo DbSeeder a cada deploy/reinício.
+      - key: ConnectionStrings__Default
+        value: Data Source=/tmp/nebula.db
+      - key: Jwt__Issuer
+        value: Nebula
+      - key: Jwt__Audience
+        value: Nebula
+      - key: Jwt__Key
+        generateValue: true
