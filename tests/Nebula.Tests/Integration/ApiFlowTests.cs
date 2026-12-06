@@ -203,4 +203,116 @@ public sealed class ApiFlowTests
 
         Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
     }
+
+    [Fact]
+    public async Task Respostas_incluem_cabecalhos_de_seguranca_e_sem_cache()
+    {
+        using var factory = new NebulaApiFactory();
+        var client = factory.CreateClient();
+
+        var health = await client.GetAsync("/health");
+        health.EnsureSuccessStatusCode();
+        Assert.Equal("nosniff", health.Headers.GetValues("X-Content-Type-Options").Single());
+        Assert.Equal("DENY", health.Headers.GetValues("X-Frame-Options").Single());
+        Assert.Equal("no-referrer", health.Headers.GetValues("Referrer-Policy").Single());
+        Assert.False(health.Headers.Contains("Server"));
+
+        var login = await client.PostAsJsonAsync("/api/auth/login", new
+        {
+            email = "aluno@nebula.dev",
+            password = DemoPassword
+        });
+        login.EnsureSuccessStatusCode();
+        Assert.Contains("no-store", login.Headers.GetValues("Cache-Control").Single());
+
+        var dashboard = await client.GetAsync("/api/dashboard");
+        Assert.Equal(HttpStatusCode.Unauthorized, dashboard.StatusCode);
+        Assert.Contains("no-store", dashboard.Headers.GetValues("Cache-Control").Single());
+    }
+
+    [Fact]
+    public async Task RequireHttps_rejeita_api_sem_tls_e_mantem_health()
+    {
+        using var factory = new NebulaApiFactory(requireHttps: true);
+        var client = factory.CreateClient();
+
+        var health = await client.GetAsync("/health");
+        health.EnsureSuccessStatusCode();
+
+        var response = await client.GetAsync("/api/dashboard");
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal("nosniff", response.Headers.GetValues("X-Content-Type-Options").Single());
+
+        var json = await response.Content.ReadFromJsonAsync<JsonElement>();
+        Assert.Equal("https_required", json.GetProperty("title").GetString());
+        Assert.Equal(400, json.GetProperty("status").GetInt32());
+    }
+
+    [Fact]
+    public async Task Desativacao_invalida_o_access_token_na_hora()
+    {
+        using var factory = new NebulaApiFactory();
+
+        var student = factory.CreateClient();
+        var studentAuth = await student.PostAsJsonAsync("/api/auth/login", new
+        {
+            email = "aluno@nebula.dev",
+            password = DemoPassword
+        });
+        studentAuth.EnsureSuccessStatusCode();
+        var studentJson = await studentAuth.Content.ReadFromJsonAsync<JsonElement>();
+        var studentToken = studentJson.GetProperty("accessToken").GetString()!;
+        var studentId = studentJson.GetProperty("account").GetProperty("id").GetGuid();
+        Authorized(student, studentToken);
+        (await student.GetAsync("/api/auth/me")).EnsureSuccessStatusCode();
+
+        var admin = factory.CreateClient();
+        Authorized(admin, await LoginAsync(admin, "admin@nebula.dev"));
+        var deactivate = await admin.PostAsync($"/api/auth/accounts/{studentId}/deactivate", null);
+        deactivate.EnsureSuccessStatusCode();
+
+        var me = await student.GetAsync("/api/auth/me");
+        Assert.Equal(HttpStatusCode.Unauthorized, me.StatusCode);
+    }
+
+    [Fact]
+    public async Task Refresh_rotaciona_e_revoga_o_token_anterior()
+    {
+        using var factory = new NebulaApiFactory();
+        var client = factory.CreateClient();
+
+        var login = await client.PostAsJsonAsync("/api/auth/login", new
+        {
+            email = "aluno@nebula.dev",
+            password = DemoPassword
+        });
+        login.EnsureSuccessStatusCode();
+        var json = await login.Content.ReadFromJsonAsync<JsonElement>();
+        var refreshToken = json.GetProperty("refreshToken").GetString()!;
+
+        var first = await client.PostAsJsonAsync("/api/auth/refresh", new { refreshToken });
+        first.EnsureSuccessStatusCode();
+        var rotated = await first.Content.ReadFromJsonAsync<JsonElement>();
+        Assert.NotEqual(refreshToken, rotated.GetProperty("refreshToken").GetString());
+
+        var replay = await client.PostAsJsonAsync("/api/auth/refresh", new { refreshToken });
+        Assert.Equal(HttpStatusCode.Unauthorized, replay.StatusCode);
+    }
+
+    [Fact]
+    public async Task Aluno_nao_cria_disciplina()
+    {
+        using var factory = new NebulaApiFactory();
+        var client = factory.CreateClient();
+        Authorized(client, await LoginAsync(client, "aluno@nebula.dev"));
+
+        var response = await client.PostAsJsonAsync("/api/academic/courses", new
+        {
+            code = $"SEG{Guid.NewGuid():N}"[..10],
+            title = "Disciplina indevida",
+            credits = 4
+        });
+
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+    }
 }

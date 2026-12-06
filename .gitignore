@@ -14,6 +14,15 @@ publish/
 *.db-wal
 nebula.db*
 
+# Segredos e configuração local de execução
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+
 # IDE
 .vs/
 .vscode/

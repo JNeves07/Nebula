@@ -4,21 +4,34 @@ services:
     image: nebula-api:local
     container_name: nebula-api
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     environment:
       ASPNETCORE_ENVIRONMENT: Production
       ConnectionStrings__Default: "Data Source=/data/nebula.db"
-      Jwt__Key: "${JWT_KEY:-nebula-local-key-change-me-in-production-32bytes}"
+      Jwt__Key: "${JWT_KEY:?Defina JWT_KEY com pelo menos 32 bytes}"
       Jwt__Issuer: Nebula
       Jwt__Audience: Nebula
+      Swagger__Enabled: "${SWAGGER_ENABLED:-false}"
+      Seed__Enabled: "${SEED_ENABLED:-false}"
+      Seed__DemoPassword: "${SEED_DEMO_PASSWORD:-}"
+      Security__RequireHttps: "${REQUIRE_HTTPS:-true}"
     volumes:
       - nebula-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 256
+    mem_limit: 512m
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/health || exit 1"]
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/health"]
       interval: 30s
       timeout: 5s
       retries: 3
-      start_period: 15s
+      start_period: 20s
     restart: unless-stopped
 
 volumes:

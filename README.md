@@ -2,13 +2,13 @@
 
 # 🌌 Nebula
 
-**Plataforma modular de vida acadêmica — do primeiro login à entrega do trabalho de conclusão.**
+**Plataforma modular de vida acadêmica, do primeiro login à entrega do trabalho de conclusão.**
 
 [![CI](https://github.com/JNeves07/Nebula/actions/workflows/ci.yml/badge.svg)](https://github.com/JNeves07/Nebula/actions/workflows/ci.yml)
 [![.NET](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com)
 [![C#](https://img.shields.io/badge/C%23-14-239120?logo=csharp&logoColor=white)](https://learn.microsoft.com/dotnet/csharp/)
 [![license](https://img.shields.io/badge/licen%C3%A7a-MIT-2ea44f)](LICENSE)
-[![testes](https://img.shields.io/badge/testes-47%20verdes-success)](#testes)
+[![testes](https://img.shields.io/badge/testes-53%20verdes-success)](#testes)
 [![site](https://img.shields.io/badge/site-jneves07.github.io%2FNebula-4169E1)](https://jneves07.github.io/Nebula/)
 
 **🌐 Apresentação do projeto:** <https://jneves07.github.io/Nebula/>
@@ -97,22 +97,22 @@ persistência e segurança ficam nas bordas.
 | **Agenda** | Tarefas pessoais com prioridade, prazo e categoria | Título mínimo, conclusão idempotente (não conclui duas vezes), detecção de atraso, reabertura limpa |
 
 O **Dashboard** não é um sétimo módulo: é a camada que lê os seis contextos e
-devolve uma visão única — matrículas ativas, média ponderada, tarefas do dia,
+devolve uma visão única: matrículas ativas, média ponderada, tarefas do dia,
 grupos, anúncios e relatórios pendentes.
 
 ## Stack
 
-- **.NET 10 / C# 14** — minimal hosting, `ProblemDetails`, OpenAPI
-- **ASP.NET Core** — controllers REST, políticas de autorização por papel
-- **EF Core 10 + SQLite** — banco local pronto para rodar, com `DateTimeOffset` serializado de forma ordenável
-- **JWT Bearer** — access token curto + refresh token rotativo persistido com hash
-- **PBKDF2-SHA256** — 100 000 iterações, salt aleatório, comparação em tempo constante
-- **xUnit** — testes de domínio + integração ponta a ponta com `WebApplicationFactory`
-- **Docker** — imagem multi-stage e `docker-compose` com volume persistente
+- **.NET 10 / C# 14**: minimal hosting, `ProblemDetails`, OpenAPI
+- **ASP.NET Core**: controllers REST, políticas de autorização por papel
+- **EF Core 10 + SQLite**: banco local pronto para rodar, com `DateTimeOffset` serializado de forma ordenável
+- **JWT Bearer**: access token curto + refresh token rotativo persistido com hash
+- **PBKDF2-SHA256**: 100 000 iterações, salt aleatório, comparação em tempo constante
+- **xUnit**: testes de domínio + integração ponta a ponta com `WebApplicationFactory`
+- **Docker**: imagem multi-stage, usuário sem privilégios e `docker-compose` com volume persistente
 
 ## Como rodar
 
-### Localmente
+### Desenvolvimento local
 
 ```bash
 git clone https://github.com/JNeves07/Nebula.git
@@ -120,24 +120,70 @@ cd Nebula
 dotnet run --project src/Nebula.Api
 ```
 
-A API sobe em `http://localhost:5080`, cria o banco `nebula.db` e popula um
-ambiente de demonstração na primeira execução.
+No ambiente `Development`, a API sobe em `http://localhost:5080`, cria o banco
+`nebula.db` e popula o ambiente de demonstração. Swagger e seed ficam ligados.
 
 - Swagger: <http://localhost:5080/swagger>
 - Health check: <http://localhost:5080/health>
+- Senha das contas de demonstração: `Nebula@123`
 
-### Docker
+### Docker com configuração segura
+
+Copie o exemplo e gere segredos próprios:
 
 ```bash
-docker compose up --build
+cp .env.example .env
+python -c "import secrets; print(secrets.token_urlsafe(48))"
 ```
 
-A API fica em `http://localhost:8080`, com o banco no volume `nebula-data`.
-Defina `JWT_KEY` no ambiente para trocar a chave de assinatura.
+Preencha `JWT_KEY` e `SEED_DEMO_PASSWORD` com valores distintos. Depois:
+
+```bash
+docker compose up --build -d
+docker compose ps
+curl -fsS http://127.0.0.1:8080/health
+```
+
+A API escuta apenas em `127.0.0.1:8080`, e o banco fica no volume
+`nebula-data`. O container roda sem privilégios, com sistema de arquivos
+somente leitura, `cap_drop: ALL`, `no-new-privileges`, limites de memória e de
+processos. Seed e Swagger ficam desligados por padrão em produção.
+
+Passo a passo de operação, backup, HTTPS e túnel em [DEPLOY.md](DEPLOY.md).
+
+### Variáveis de ambiente
+
+| Variável | Padrão em produção | Uso |
+| --- | --- | --- |
+| `JWT_KEY` | obrigatória | Chave HMAC do access token, com pelo menos 32 bytes |
+| `SEED_DEMO_PASSWORD` | vazia | Senha das contas fictícias, obrigatória se o seed estiver ligado e com 12 ou mais caracteres em produção |
+| `SWAGGER_ENABLED` | `false` | Expõe a documentação OpenAPI |
+| `SEED_ENABLED` | `false` | Cria contas e dados de demonstração apenas em banco vazio |
+| `REQUIRE_HTTPS` | `true` | Exige `X-Forwarded-Proto: https` e envia HSTS; `/health` fica isento para o healthcheck local |
+| `Cors__AllowedOrigins__0` | vazio | Origem liberada para o front, repetível por índice |
+
+### Publicação com HTTPS
+
+O caminho mais rápido para demonstrar a API completa é um Quick Tunnel do
+Cloudflare, que termina o TLS e encaminha para o container local:
+
+```bash
+cloudflared tunnel --url http://127.0.0.1:8080 --no-autoupdate
+```
+
+O Cloudflare envia `X-Forwarded-Proto: https`; a API confia nesse cabeçalho
+apenas para loopback e redes privadas do Docker, com limite de um salto. A URL
+`https://*.trycloudflare.com` é temporária e muda a cada reinício, então não
+deve ser fixada no repositório. Para um domínio próprio, use um túnel nomeado
+ou um proxy reverso com certificado.
+
+Com `REQUIRE_HTTPS=true`, chamadas sem TLS recebem `400 https_required`, e as
+respostas HTTPS incluem `Strict-Transport-Security`.
 
 ## Contas de demonstração
 
-Senha para todas: `Nebula@123`
+A senha vem de `SEED_DEMO_PASSWORD`. No ambiente local de desenvolvimento, o
+valor padrão é `Nebula@123`.
 
 | E-mail | Papel |
 | --- | --- |
@@ -148,11 +194,12 @@ Senha para todas: `Nebula@123`
 | `admin@nebula.dev` | Administrador |
 
 > Os dados de demonstração são fictícios e servem apenas para explorar os fluxos.
+> Em produção, mantenha o seed desligado e não use estas contas com dados reais.
 
 ## API em 30 segundos
 
 ```bash
-# 1. Autenticar
+# 1. Autenticar (a senha local é Nebula@123)
 TOKEN=$(curl -s -X POST http://localhost:5080/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email":"aluno@nebula.dev","password":"Nebula@123"}' \
@@ -178,7 +225,49 @@ curl -s http://localhost:5080/api/dashboard \
 
 Erros seguem o padrão **ProblemDetails** (`application/problem+json`) com um
 código estável (`invalid_credentials`, `already_enrolled`, `max_attempts`,
-`listing_unavailable`, …) para o cliente reagir sem depender do texto da mensagem.
+`listing_unavailable`, `https_required`, …) para o cliente reagir sem depender
+do texto da mensagem.
+
+## Segurança
+
+- **JWT de vida curta** com validação de conta ativa a cada requisição. Desativar
+  uma conta invalida o access token imediatamente.
+- **Refresh token rotativo** persistido apenas como hash SHA-256. Reuso de token
+  antigo é rejeitado, e o logout revoga a sessão.
+- **PBKDF2-SHA256** com 100 000 iterações, salt aleatório e comparação em tempo
+  constante. O login executa um hash fictício quando o e-mail não existe para
+  equalizar o tempo de resposta.
+- **Rate limiting** global de 240 requisições por minuto e política `auth` de 20
+  por minuto para registro, login, refresh e logout.
+- **HTTPS obrigatório** em produção, com HSTS de 30 dias e resposta
+  `400 https_required` para chamadas sem TLS.
+- **Cabeçalhos de segurança** em todas as respostas: `nosniff`, `DENY`,
+  `no-referrer`, `Permissions-Policy`, COOP, CORP e `Cache-Control: no-store`
+  para `/api`.
+- **Superfície mínima** em produção: seed e Swagger desligados por padrão, chave
+  JWT obrigatória, corpo máximo de 1 MiB e cabeçalho `Server` removido.
+- **Container endurecido**: usuário sem privilégios, sistema de arquivos somente
+  leitura, `cap_drop: ALL`, `no-new-privileges`, limites de PID e memória.
+
+## Smoke test
+
+O script em `scripts/smoke_api.py` percorre as rotas reais e valida status,
+autorização e efeitos colaterais:
+
+```bash
+python scripts/smoke_api.py \
+  --base-url http://127.0.0.1:8080 \
+  --password "$SEED_DEMO_PASSWORD"
+```
+
+São 89 requisições em 12 cenários: superfície pública, cabeçalhos, autenticação,
+rotação de refresh token, administração de contas, acadêmico, marketplace,
+grupos, agenda, avaliação e painel. O script cria dados com sufixo único, então
+pode rodar repetidamente contra o mesmo banco.
+
+Use `--rate-limit` para confirmar o bloqueio `429`. Como a cota de autenticação
+é de 20 por minuto, execute esse modo contra uma instância recém-iniciada ou
+aguarde a janela zerar antes de repetir a suíte completa.
 
 ## Testes
 
@@ -188,12 +277,13 @@ dotnet test Nebula.slnx
 
 A suíte cobre dois níveis:
 
-- **Domínio** — invariantes de cada contexto: política de senha, nota fora do
+- **Domínio**: invariantes de cada contexto, como política de senha, nota fora do
   intervalo, venda sem preço, capacidade de grupo, limite de tentativas do
-  relatório, atraso de tarefa.
-- **Integração** — a API real com banco SQLite isolado por teste:
-  login → dashboard, registro → `/me`, criação e busca de anúncio, ciclo de
-  tarefa, aluno bloqueado na auditoria, professor aprovando relatório.
+  relatório e atraso de tarefa.
+- **Integração**: a API real com banco SQLite isolado por teste, cobrindo login,
+  dashboard, registro, criação e busca de anúncio, ciclo de tarefa, grupos,
+  auditoria, aprovação de relatório, cabeçalhos de segurança, exigência de HTTPS,
+  desativação imediata de token e rotação de refresh token.
 
 ## Estrutura
 
@@ -206,7 +296,11 @@ Nebula/
 │  └─ Nebula.Api/             # controllers, middleware, Program, Swagger
 ├─ tests/
 │  └─ Nebula.Tests/           # domínio + integração
+├─ scripts/
+│  └─ smoke_api.py            # smoke test de todas as rotas
 ├─ docs/                      # site do projeto (GitHub Pages)
+├─ .env.example
+├─ DEPLOY.md                  # operação, Docker e túnel
 ├─ Dockerfile
 ├─ docker-compose.yml
 └─ Nebula.slnx
@@ -216,7 +310,7 @@ Nebula/
 
 - **Monólito modular em vez de microsserviços.** O produto é pequeno e o custo
   operacional de seis serviços não se paga. Os contextos continuam separados por
-  projeto e por agregados — a fronteira está no código, não na rede.
+  projeto e por agregados. A fronteira está no código, não na rede.
 - **SQLite por padrão.** Zero configuração para rodar e testar. O acesso é via EF
   Core; trocar para PostgreSQL/SQL Server é uma decisão de infraestrutura, não de
   domínio.
@@ -231,7 +325,7 @@ Nebula/
 ## Linhagem
 
 O Nebula nasceu de seis experimentos anteriores em C#. As ideias foram
-reaproveitadas, mas **o código é novo** — nada foi copiado ou colado:
+reaproveitadas, mas **o código é novo**: nada foi copiado ou colado:
 
 | Experimento original | Virou |
 | --- | --- |
@@ -252,7 +346,7 @@ reaproveitadas, mas **o código é novo** — nada foi copiado ou colado:
 
 ## Autor
 
-**João Marcelo Neves** — desenvolvedor full-stack, estudante de ADS + Engenharia de Software na UniFacema.
+**João Marcelo Neves**, desenvolvedor full-stack, estudante de ADS + Engenharia de Software na UniFacema.
 
 [GitHub](https://github.com/JNeves07) · [Perfil](https://github.com/JNeves07/JNeves07)
 

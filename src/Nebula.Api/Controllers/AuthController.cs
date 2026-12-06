@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Nebula.Application.Abstractions;
 using Nebula.Application.Identity;
 
@@ -20,11 +21,13 @@ public sealed class AuthController : ControllerBase
 
     [HttpPost("register")]
     [AllowAnonymous]
+    [EnableRateLimiting("auth")]
     public async Task<ActionResult<AccountResponse>> Register(RegisterRequest request, CancellationToken ct) =>
         Ok(await _identity.RegisterAsync(request, ct));
 
     [HttpPost("login")]
     [AllowAnonymous]
+    [EnableRateLimiting("auth")]
     public async Task<ActionResult<AuthResponse>> Login(LoginRequest request, CancellationToken ct)
     {
         var client = HttpContext.Connection.RemoteIpAddress?.ToString();
@@ -33,6 +36,7 @@ public sealed class AuthController : ControllerBase
 
     [HttpPost("refresh")]
     [AllowAnonymous]
+    [EnableRateLimiting("auth")]
     public async Task<ActionResult<AuthResponse>> Refresh(RefreshRequest request, CancellationToken ct)
     {
         var client = HttpContext.Connection.RemoteIpAddress?.ToString();
@@ -41,6 +45,7 @@ public sealed class AuthController : ControllerBase
 
     [HttpPost("logout")]
     [AllowAnonymous]
+    [EnableRateLimiting("auth")]
     public async Task<IActionResult> Logout(LogoutRequest request, CancellationToken ct)
     {
         await _identity.LogoutAsync(request, ct);

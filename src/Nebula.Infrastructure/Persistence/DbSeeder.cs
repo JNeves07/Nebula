@@ -12,20 +12,22 @@ namespace Nebula.Infrastructure.Persistence;
 /// <summary>Popula um ambiente de demonstração idempotente com os seis contextos.</summary>
 public static class DbSeeder
 {
-    public const string DemoPassword = "Nebula@123";
-
-    public static async Task SeedAsync(NebulaDbContext db, IPasswordHasher hasher, CancellationToken ct = default)
+    public static async Task SeedAsync(
+        NebulaDbContext db,
+        IPasswordHasher hasher,
+        string demoPassword,
+        CancellationToken ct = default)
     {
         if (await db.Accounts.AnyAsync(ct))
         {
             return;
         }
 
-        var admin = Account.Create("admin@nebula.dev", "Admin Nebula", hasher.Hash(DemoPassword), AccountRole.Admin);
-        var coordinator = Account.Create("coordenacao@nebula.dev", "Coordenação Nebula", hasher.Hash(DemoPassword), AccountRole.Coordinator);
-        var professor = Account.Create("professor@nebula.dev", "Helena Prado", hasher.Hash(DemoPassword), AccountRole.Professor);
-        var student = Account.Create("aluno@nebula.dev", "João Marcelo", hasher.Hash(DemoPassword), AccountRole.Student);
-        var student2 = Account.Create("aluna@nebula.dev", "Marina Costa", hasher.Hash(DemoPassword), AccountRole.Student);
+        var admin = Account.Create("admin@nebula.dev", "Admin Nebula", hasher.Hash(demoPassword), AccountRole.Admin);
+        var coordinator = Account.Create("coordenacao@nebula.dev", "Coordenação Nebula", hasher.Hash(demoPassword), AccountRole.Coordinator);
+        var professor = Account.Create("professor@nebula.dev", "Helena Prado", hasher.Hash(demoPassword), AccountRole.Professor);
+        var student = Account.Create("aluno@nebula.dev", "João Marcelo", hasher.Hash(demoPassword), AccountRole.Student);
+        var student2 = Account.Create("aluna@nebula.dev", "Marina Costa", hasher.Hash(demoPassword), AccountRole.Student);
         db.Accounts.AddRange(admin, coordinator, professor, student, student2);
 
         var dataStructures = Course.Create("NEB101", "Estruturas de Dados", 6, professor.Id);

@@ -80,7 +80,8 @@ public sealed class StudyGroupService
     public async Task<GroupResponse> JoinAsync(Guid actorId, Guid groupId, CancellationToken ct = default)
     {
         var group = await LoadAsync(groupId, ct);
-        group.Join(actorId);
+        var membership = group.Join(actorId);
+        _db.GroupMemberships.Add(membership);
         await _db.SaveChangesAsync(ct);
 
         var owner = await _db.Accounts.SingleAsync(a => a.Id == group.OwnerId, ct);

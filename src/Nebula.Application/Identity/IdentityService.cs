@@ -7,6 +7,13 @@ namespace Nebula.Application.Identity;
 
 public sealed class IdentityService
 {
+    /// <summary>
+    /// Hash de referência usado quando o e-mail não existe. Mantém o custo do PBKDF2
+    /// constante e evita revelar, pelo tempo de resposta, quais contas estão cadastradas.
+    /// </summary>
+    private const string DummyHash =
+        "pbkdf2-sha256$100000$TmVidWxhRHVtbXlTYWx0MQ==$3jzBOTOnFmrEgB9gUBCVm/qheJje7vtIpoRTSF/1reg=";
+
     private readonly IApplicationDbContext _db;
     private readonly IPasswordHasher _hasher;
     private readonly ITokenService _tokens;
@@ -53,7 +60,13 @@ public sealed class IdentityService
             .Include(a => a.RefreshTokens)
             .SingleOrDefaultAsync(a => a.Email == email, ct);
 
-        if (account is null || !_hasher.Verify(request.Password, account.PasswordHash))
+        if (account is null)
+        {
+            _hasher.Verify(request.Password, DummyHash);
+            throw new DomainException("invalid_credentials", "E-mail ou senha inválidos.", 401);
+        }
+
+        if (!_hasher.Verify(request.Password, account.PasswordHash))
         {
             throw new DomainException("invalid_credentials", "E-mail ou senha inválidos.", 401);
         }

@@ -16,10 +16,19 @@ FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 WORKDIR /app
 ENV ASPNETCORE_URLS=http://+:8080 \
     ASPNETCORE_ENVIRONMENT=Production \
+    DOTNET_EnableDiagnostics=0 \
     ConnectionStrings__Default="Data Source=/data/nebula.db"
-RUN mkdir -p /data && chown -R $APP_UID /data
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/* \
+    && mkdir -p /data \
+    && chown -R $APP_UID /data
+
 USER $APP_UID
 COPY --from=build /app .
 VOLUME ["/data"]
 EXPOSE 8080
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+    CMD curl -fsS http://localhost:8080/health || exit 1
 ENTRYPOINT ["sh", "-c", "exec dotnet Nebula.Api.dll --urls http://+:${PORT:-8080}"]
