@@ -558,6 +558,27 @@ def main() -> int:
         mine = run.call("GET", "/api/evaluation/proposals/mine", token=accounts["student"]["accessToken"])
         run.expect(any(item["id"] == proposal["id"] for item in mine), "proposta não listada")
 
+        rejected_proposal = run.call(
+            "POST",
+            "/api/evaluation/proposals",
+            token=accounts["student"]["accessToken"],
+            body={
+                "title": f"Projeto descartado {suffix}",
+                "summary": "Proposta criada para validar a rejeição com parecer objetivo e rastreável na auditoria.",
+            },
+        )
+        run.call(
+            "POST",
+            f"/api/evaluation/proposals/{rejected_proposal['id']}/submit",
+            token=accounts["student"]["accessToken"],
+        )
+        refused = run.call(
+            "POST",
+            f"/api/evaluation/proposals/{rejected_proposal['id']}/reject",
+            token=accounts["professor"]["accessToken"],
+        )
+        run.expect(refused["status"] == "Rejected", "proposta não rejeitada")
+
         report = run.call(
             "POST",
             "/api/evaluation/reports",
@@ -647,6 +668,12 @@ def main() -> int:
             token=accounts["student"]["accessToken"],
         )
         run.expect(detail["status"] == "Approved", "consulta do relatório divergente")
+        my_reports = run.call(
+            "GET",
+            "/api/evaluation/reports/mine",
+            token=accounts["student"]["accessToken"],
+        )
+        run.expect(any(item["id"] == report["id"] for item in my_reports), "relatório não listado em /mine")
         run.call(
             "GET",
             f"/api/evaluation/reports/{report['id']}",

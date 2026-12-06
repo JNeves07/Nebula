@@ -260,7 +260,7 @@ python scripts/smoke_api.py \
   --password "$SEED_DEMO_PASSWORD"
 ```
 
-São 89 requisições em 12 cenários: superfície pública, cabeçalhos, autenticação,
+São 93 requisições em 12 cenários: superfície pública, cabeçalhos, autenticação,
 rotação de refresh token, administração de contas, acadêmico, marketplace,
 grupos, agenda, avaliação e painel. O script cria dados com sufixo único, então
 pode rodar repetidamente contra o mesmo banco.
