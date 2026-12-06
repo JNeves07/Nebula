@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nebula — Plataforma acadêmica modular em .NET</title>
-<meta name="description" content="Nebula: seis contextos acadêmicos — identidade, acadêmico, marketplace, grupos, avaliação e agenda — em um monólito modular .NET 10 com Clean Architecture, JWT, EF Core, 47 testes e Docker.">
-<meta name="theme-color" content="#050B18">
+<title>Nebula | Plataforma acadêmica modular em .NET</title>
+<meta name="description" content="Nebula: seis contextos acadêmicos: identidade, acadêmico, marketplace, grupos, avaliação e agenda, em um monólito modular .NET 10 com Clean Architecture, JWT, EF Core, 47 testes e Docker.">
+<meta name="theme-color" content="#07030F">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nebula — Plataforma acadêmica modular em .NET">
+<meta property="og:title" content="Nebula | Plataforma acadêmica modular em .NET">
 <meta property="og:description" content="Seis contextos acadêmicos em um monólito modular .NET 10 com Clean Architecture, JWT e 47 testes.">
 <meta property="og:url" content="https://jneves07.github.io/Nebula/">
 <link rel="canonical" href="https://jneves07.github.io/Nebula/">
@@ -17,10 +17,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#050B18; --bg2:#0A1226; --card:#0B1530; --card2:#0E1A3A;
-  --line:rgba(157,188,255,.14); --line2:rgba(157,188,255,.26);
-  --text:#F2F6FF; --muted:#A8B7D8; --dim:#6F82A8;
-  --blue:#4169E1; --ice:#9DBCFF; --cyan:#5FD4FF; --green:#3DDC97;
+  --bg:#07030F; --bg2:#0D0518; --card:#120726; --card2:#190A33;
+  --line:rgba(196,181,253,.14); --line2:rgba(196,181,253,.26);
+  --text:#F5F0FF; --muted:#BCADD9; --dim:#8B7AAB;
+  --violet:#6D28D9; --lavender:#C4B5FD; --orchid:#D8B4FE; --success:#6EE7B7;
   --radius:18px; --max:1120px;
 }
 *{box-sizing:border-box}
@@ -30,24 +30,148 @@ body{
   font:400 16px/1.65 Inter,system-ui,sans-serif;
   -webkit-font-smoothing:antialiased; overflow-x:hidden;
 }
-a{color:var(--ice);text-decoration:none}
+a{color:var(--lavender);text-decoration:none}
 a:hover{color:#fff}
 h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15;margin:0}
 code,kbd,pre{font-family:"JetBrains Mono",ui-monospace,monospace}
 .skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 14px;border-radius:8px;z-index:100}
 .skip:focus{left:8px}
 .wrap{width:min(var(--max),calc(100% - 2.5rem));margin-inline:auto}
-.eyebrow{font:600 .72rem/1 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+.eyebrow{font:600 .72rem/1 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--orchid)}
 
 /* fundo */
 .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:
-  radial-gradient(900px 600px at 78% -8%,rgba(65,105,225,.22),transparent 60%),
-  radial-gradient(700px 500px at 8% 8%,rgba(95,212,255,.10),transparent 55%),
-  linear-gradient(180deg,#050B18 0%,#060D1F 55%,#050B18 100%);}
-.bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(157,188,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(157,188,255,.045) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 72%)}
+  radial-gradient(1000px 720px at 80% -10%,rgba(124,58,237,.32),transparent 60%),
+  radial-gradient(820px 620px at 6% 8%,rgba(216,180,254,.12),transparent 55%),
+  radial-gradient(900px 700px at 50% 112%,rgba(109,40,217,.20),transparent 62%),
+  linear-gradient(180deg,#07030F 0%,#0B0518 55%,#07030F 100%);}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,transparent 42%,rgba(3,1,8,.55) 100%)}
+.bg .stars{position:absolute;top:0;left:0;width:1.5px;height:1.5px;border-radius:50%;background:transparent;box-shadow:
+  32.38vw 15.08vh 0px rgba(255,255,255,0.58),
+  90.97vw 21.47vh 0px rgba(216,180,254,0.53),
+  5.91vw 56.55vh 0px rgba(196,181,253,0.42),
+  39.67vw 97.63vh 0px rgba(196,181,253,0.57),
+  11.78vw 30.85vh 0px rgba(255,255,255,0.59),
+  54.77vw 6.28vh 0px rgba(216,180,254,0.70),
+  46.56vw 92.34vh 0px rgba(255,255,255,0.67),
+  8.19vw 30.02vh 0.5px rgba(255,255,255,0.90),
+  11.81vw 41.81vh 0px rgba(196,181,253,0.42),
+  7.76vw 55.81vh 0px rgba(216,180,254,0.64),
+  6.88vw 9.36vh 0px rgba(196,181,253,0.42),
+  30.96vw 57.79vh 0.5px rgba(255,255,255,0.66),
+  94.06vw 35.55vh 0.8px rgba(255,255,255,0.60),
+  73.84vw 39.79vh 0.5px rgba(255,255,255,0.58),
+  81.93vw 86.4vh 0px rgba(216,180,254,0.89),
+  95.77vw 15.09vh 0px rgba(196,181,253,0.40),
+  18.23vw 28.19vh 0px rgba(255,255,255,0.72),
+  69.05vw 51.55vh 0.8px rgba(196,181,253,0.58),
+  79.79vw 39.24vh 0.5px rgba(255,255,255,0.71),
+  6.73vw 20.88vh 0px rgba(196,181,253,0.44),
+  15.13vw 10.15vh 0px rgba(216,180,254,0.53),
+  14.86vw 25.23vh 0px rgba(216,180,254,0.69),
+  99.31vw 46.6vh 0.5px rgba(196,181,253,0.70),
+  26.48vw 82.89vh 0px rgba(216,180,254,0.58),
+  14.66vw 54.32vh 0px rgba(255,255,255,0.85),
+  69.62vw 26.11vh 0px rgba(196,181,253,0.49),
+  77.91vw 32.97vh 0px rgba(255,255,255,0.80),
+  80.61vw 81.83vh 0px rgba(255,255,255,0.63),
+  79.01vw 47.22vh 0px rgba(196,181,253,0.58),
+  98.8vw 95.5vh 0px rgba(216,180,254,0.54),
+  20.44vw 62.41vh 0.8px rgba(196,181,253,0.66),
+  8.48vw 66.06vh 0.5px rgba(255,255,255,0.86),
+  43.39vw 63.58vh 0px rgba(216,180,254,0.89),
+  74.34vw 8.49vh 0px rgba(216,180,254,0.55),
+  80.65vw 14.62vh 0.8px rgba(196,181,253,0.54),
+  54.83vw 2.14vh 0px rgba(255,255,255,0.76),
+  82.62vw 21.1vh 0px rgba(216,180,254,0.70),
+  25.94vw 41.9vh 0px rgba(196,181,253,0.76),
+  58.33vw 90.43vh 0.5px rgba(255,255,255,0.88),
+  52.35vw 1.87vh 0.5px rgba(255,255,255,0.86),
+  17.23vw 47.35vh 0px rgba(196,181,253,0.61),
+  48.25vw 77.65vh 0.8px rgba(255,255,255,0.57),
+  50.77vw 56.17vh 0px rgba(196,181,253,0.60),
+  19.94vw 27.72vh 0.8px rgba(196,181,253,0.78),
+  52.32vw 87.6vh 0px rgba(216,180,254,0.86),
+  13.71vw 12.16vh 0.5px rgba(255,255,255,0.68),
+  66.95vw 78.39vh 0px rgba(216,180,254,0.76),
+  88.28vw 96.75vh 0px rgba(255,255,255,0.85),
+  98.99vw 83.24vh 0px rgba(216,180,254,0.90),
+  19.57vw 31.85vh 0px rgba(255,255,255,0.56),
+  38.43vw 51.74vh 0px rgba(255,255,255,0.75),
+  97.17vw 10.48vh 0px rgba(255,255,255,0.66),
+  81.98vw 84.96vh 0px rgba(216,180,254,0.71),
+  70.04vw 8.95vh 0px rgba(216,180,254,0.57),
+  93.83vw 63.44vh 0px rgba(255,255,255,0.58),
+  45.38vw 33.92vh 0.8px rgba(255,255,255,0.72),
+  52.69vw 23.84vh 0px rgba(216,180,254,0.60),
+  62.87vw 53.11vh 0px rgba(216,180,254,0.70),
+  80.37vw 99.45vh 0px rgba(255,255,255,0.56),
+  51.42vw 24.57vh 0.5px rgba(216,180,254,0.83),
+  54.59vw 88.87vh 0.8px rgba(255,255,255,0.67),
+  83.23vw 70.67vh 0px rgba(255,255,255,0.71),
+  1.43vw 62.54vh 0px rgba(216,180,254,0.52),
+  87.05vw 67.05vh 0px rgba(255,255,255,0.79),
+  15.75vw 44.58vh 0px rgba(216,180,254,0.63),
+  24.44vw 96.57vh 0px rgba(255,255,255,0.64),
+  47.46vw 50.28vh 0px rgba(255,255,255,0.65),
+  14.39vw 58.68vh 0.5px rgba(196,181,253,0.49),
+  95.76vw 85.32vh 0px rgba(216,180,254,0.79),
+  76.43vw 72.07vh 0.5px rgba(255,255,255,0.61),
+  82.49vw 71.5vh 0.8px rgba(255,255,255,0.80),
+  90.99vw 75.29vh 0.8px rgba(196,181,253,0.73),
+  79.8vw 71.12vh 0px rgba(255,255,255,0.58),
+  37.66vw 45.14vh 0px rgba(216,180,254,0.75),
+  26.38vw 45.69vh 0px rgba(196,181,253,0.61),
+  52.6vw 74.57vh 0.5px rgba(196,181,253,0.51),
+  75.64vw 23.07vh 0.5px rgba(196,181,253,0.59),
+  28.73vw 4.67vh 0px rgba(196,181,253,0.50),
+  69.29vw 62.12vh 0px rgba(196,181,253,0.51),
+  9.95vw 21.77vh 0.5px rgba(216,180,254,0.71),
+  76.72vw 99.33vh 0.8px rgba(255,255,255,0.63),
+  28.96vw 7.65vh 0.8px rgba(255,255,255,0.94),
+  91.66vw 93.05vh 0px rgba(216,180,254,0.56),
+  13.26vw 82.02vh 0.8px rgba(216,180,254,0.55),
+  89.77vw 48.61vh 0px rgba(216,180,254,0.88),
+  30.2vw 14.07vh 0px rgba(216,180,254,0.55),
+  75.07vw 83.91vh 0px rgba(196,181,253,0.40),
+  28.98vw 37.22vh 0.5px rgba(216,180,254,0.85),
+  75.57vw 85.43vh 0px rgba(255,255,255,0.59),
+  24.93vw 26.57vh 0.8px rgba(216,180,254,0.81),
+  88.43vw 81.2vh 0.5px rgba(196,181,253,0.62),
+  8.06vw 93.35vh 0.5px rgba(216,180,254,0.80),
+  48.56vw 91.19vh 0.8px rgba(216,180,254,0.69),
+  25.57vw 73.87vh 0px rgba(196,181,253,0.59),
+  39.44vw 16.73vh 0px rgba(196,181,253,0.72),
+  22.0vw 90.63vh 0.5px rgba(255,255,255,0.72),
+  34.2vw 9.11vh 0px rgba(255,255,255,0.70),
+  74.97vw 41.28vh 0.5px rgba(255,255,255,0.85),
+  49.81vw 57.43vh 0px rgba(255,255,255,0.60),
+  9.26vw 89.68vh 0.5px rgba(255,255,255,0.71),
+  12.72vw 42.52vh 0.5px rgba(196,181,253,0.43),
+  85.55vw 97.22vh 0px rgba(196,181,253,0.46),
+  10.89vw 82.54vh 0.5px rgba(255,255,255,0.58),
+  23.26vw 91.99vh 0px rgba(216,180,254,0.75),
+  69.86vw 11.21vh 0px rgba(216,180,254,0.88),
+  22.36vw 60.11vh 0px rgba(216,180,254,0.90),
+  64.46vw 88.38vh 0.5px rgba(216,180,254,0.72),
+  70.47vw 30.74vh 0px rgba(255,255,255,0.63),
+  25.73vw 66.74vh 0px rgba(216,180,254,0.51),
+  36.23vw 39.64vh 0px rgba(255,255,255,0.87),
+  49.57vw 20.04vh 0px rgba(216,180,254,0.59),
+  10.9vw 62.36vh 0.8px rgba(196,181,253,0.57),
+  5.64vw 59.48vh 0.5px rgba(216,180,254,0.51),
+  5.18vw 6.01vh 0.5px rgba(255,255,255,0.73),
+  99.75vw 93.16vh 0px rgba(216,180,254,0.76),
+  3.19vw 66.44vh 0.5px rgba(255,255,255,0.89),
+  0.29vw 27.98vh 0px rgba(255,255,255,0.72),
+  38.01vw 76.87vh 0px rgba(216,180,254,0.67),
+  19.57vw 54.15vh 0.5px rgba(255,255,255,0.63),
+  63.17vw 24.8vh 0.5px rgba(255,255,255,0.57);}
+@media(prefers-reduced-motion:no-preference){.bg .stars{animation:twinkle 6s ease-in-out infinite alternate}}
+@keyframes twinkle{from{opacity:.55}to{opacity:1}}
 
 /* nav */
-header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(5,11,24,.72);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,3,15,.72);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:1.4rem;height:68px}
 .brand{display:flex;align-items:center;gap:.7rem;font:700 1.05rem Sora,sans-serif;color:var(--text)}
 .brand svg{width:30px;height:30px;flex:none}
@@ -59,10 +183,10 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rg
 
 .btn{display:inline-flex;align-items:center;gap:.55rem;padding:.72rem 1.15rem;border-radius:12px;font:600 .9rem Inter,sans-serif;border:1px solid transparent;transition:transform .15s ease,background .15s ease,border-color .15s ease}
 .btn:hover{transform:translateY(-1px)}
-.btn-primary{background:linear-gradient(135deg,#4169E1,#5F8BFF);color:#fff;box-shadow:0 10px 30px -12px rgba(65,105,225,.9)}
-.btn-primary:hover{color:#fff;background:linear-gradient(135deg,#4f78f0,#6f98ff)}
-.btn-ghost{border-color:var(--line2);color:var(--text);background:rgba(157,188,255,.05)}
-.btn-ghost:hover{background:rgba(157,188,255,.11);color:#fff}
+.btn-primary{background:linear-gradient(135deg,#6D28D9,#9333EA);color:#fff;box-shadow:0 10px 30px -12px rgba(124,58,237,.9)}
+.btn-primary:hover{color:#fff;background:linear-gradient(135deg,#7C3AED,#9333EA)}
+.btn-ghost{border-color:var(--line2);color:var(--text);background:rgba(196,181,253,.05)}
+.btn-ghost:hover{background:rgba(196,181,253,.11);color:#fff}
 .btn svg{width:17px;height:17px}
 
 /* hero */
@@ -70,7 +194,7 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rg
 .hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:3.2rem;align-items:center}
 @media(max-width:920px){.hero-grid{grid-template-columns:1fr;gap:2.4rem}.hero{padding-top:3.6rem}}
 .hero h1{font-size:clamp(2.5rem,5.4vw,4.15rem);font-weight:800;letter-spacing:-.03em;margin:1.1rem 0 1.2rem}
-.hero h1 .grad{background:linear-gradient(100deg,#fff 12%,#9DBCFF 55%,#5FD4FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .grad{background:linear-gradient(100deg,#fff 12%,#C4B5FD 55%,#D8B4FE);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.lead{font-size:1.1rem;color:var(--muted);max-width:34rem;margin:0 0 1.9rem}
 .hero .actions{display:flex;flex-wrap:wrap;gap:.8rem}
 .meta{display:flex;flex-wrap:wrap;gap:1.8rem;margin-top:2.4rem;padding-top:1.6rem;border-top:1px solid var(--line)}
@@ -79,13 +203,13 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rg
 
 /* orb */
 .orb{position:relative;aspect-ratio:1;max-width:440px;margin-inline:auto;display:grid;place-items:center}
-.orb .halo{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(95,212,255,.5),rgba(65,105,225,.35) 42%,rgba(65,105,225,.06) 70%);filter:blur(18px);opacity:.8}
-.ring{position:absolute;border:1px solid rgba(157,188,255,.22);border-radius:50%}
-.ring.r1{inset:4%}.ring.r2{inset:14%}.ring.r3{inset:24%}.ring.dash{border-style:dashed;border-color:rgba(95,212,255,.28)}
-.ring::before{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--cyan);top:-4px;left:50%;box-shadow:0 0 14px var(--cyan)}
-.ring.r2::before{background:var(--ice);box-shadow:0 0 14px var(--ice)}
+.orb .halo{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(216,180,254,.5),rgba(124,58,237,.35) 42%,rgba(124,58,237,.06) 70%);filter:blur(18px);opacity:.8}
+.ring{position:absolute;border:1px solid rgba(196,181,253,.22);border-radius:50%}
+.ring.r1{inset:4%}.ring.r2{inset:14%}.ring.r3{inset:24%}.ring.dash{border-style:dashed;border-color:rgba(216,180,254,.28)}
+.ring::before{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--orchid);top:-4px;left:50%;box-shadow:0 0 14px var(--orchid)}
+.ring.r2::before{background:var(--lavender);box-shadow:0 0 14px var(--lavender)}
 .ring.r3::before{background:#fff;box-shadow:0 0 14px #fff}
-.core{position:relative;width:42%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 26%,#2a4fb8,#0d1c45 72%);border:1px solid rgba(157,188,255,.35);box-shadow:inset 0 0 50px rgba(95,212,255,.22),0 24px 80px -24px rgba(65,105,225,.9)}
+.core{position:relative;width:42%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 26%,#4C1D95,#1A0B33 72%);border:1px solid rgba(196,181,253,.35);box-shadow:inset 0 0 50px rgba(216,180,254,.22),0 24px 80px -24px rgba(124,58,237,.9)}
 .core svg{width:56%;height:56%}
 @media(prefers-reduced-motion:no-preference){
   .ring.r1{animation:spin 46s linear infinite}
@@ -107,10 +231,10 @@ section{padding:4.2rem 0}
 .modules{grid-template-columns:repeat(3,1fr)}
 @media(max-width:920px){.modules{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.modules{grid-template-columns:1fr}}
-.card{background:linear-gradient(180deg,rgba(157,188,255,.055),rgba(157,188,255,.015));border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;position:relative;transition:border-color .2s ease,transform .2s ease}
+.card{background:linear-gradient(180deg,rgba(196,181,253,.055),rgba(196,181,253,.015));border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;position:relative;transition:border-color .2s ease,transform .2s ease}
 .card:hover{border-color:var(--line2);transform:translateY(-3px)}
-.card .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(65,105,225,.14);border:1px solid rgba(157,188,255,.2);margin-bottom:1rem}
-.card .ico svg{width:21px;height:21px;stroke:var(--ice)}
+.card .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(124,58,237,.14);border:1px solid rgba(196,181,253,.2);margin-bottom:1rem}
+.card .ico svg{width:21px;height:21px;stroke:var(--lavender)}
 .card h3{font-size:1.05rem;margin-bottom:.45rem}
 .card p{color:var(--muted);font-size:.92rem;margin:0}
 .card ul{margin:.85rem 0 0;padding-left:1.05rem;color:var(--dim);font-size:.84rem}
@@ -119,17 +243,17 @@ section{padding:4.2rem 0}
 
 /* dashboard panel */
 .panel{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;background:
-  radial-gradient(600px 300px at 100% 0%,rgba(65,105,225,.16),transparent 60%),
-  linear-gradient(180deg,rgba(157,188,255,.05),rgba(157,188,255,.01));
+  radial-gradient(600px 300px at 100% 0%,rgba(124,58,237,.16),transparent 60%),
+  linear-gradient(180deg,rgba(196,181,253,.05),rgba(196,181,253,.01));
   border:1px solid var(--line);border-radius:24px;padding:2.2rem}
 @media(max-width:880px){.panel{grid-template-columns:1fr;padding:1.6rem}}
 .panel h2{font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:.7rem}
 .panel p{color:var(--muted);margin:0 0 1rem}
 .panel ul{list-style:none;padding:0;margin:0;display:grid;gap:.55rem}
 .panel li{display:flex;gap:.6rem;align-items:flex-start;color:var(--muted);font-size:.92rem}
-.panel li svg{width:16px;height:16px;flex:none;margin-top:.3rem;stroke:var(--green)}
+.panel li svg{width:16px;height:16px;flex:none;margin-top:.3rem;stroke:var(--success)}
 .dash{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
-.kpi{background:rgba(5,11,24,.6);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem}
+.kpi{background:rgba(7,3,15,.6);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem}
 .kpi span{display:block;font:500 .66rem "JetBrains Mono",monospace;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
 .kpi strong{font:700 1.5rem Sora,sans-serif;color:#fff}
 .kpi small{color:var(--muted);font-size:.75rem}
@@ -139,61 +263,61 @@ section{padding:4.2rem 0}
 .arch{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center}
 @media(max-width:880px){.arch{grid-template-columns:1fr}}
 .layers{display:grid;gap:.6rem}
-.layer{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.15rem;border-radius:14px;border:1px solid var(--line);background:linear-gradient(90deg,rgba(65,105,225,.14),rgba(65,105,225,.03))}
+.layer{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.15rem;border-radius:14px;border:1px solid var(--line);background:linear-gradient(90deg,rgba(124,58,237,.14),rgba(124,58,237,.03))}
 .layer b{font:600 .95rem Sora,sans-serif}
 .layer span{font:500 .72rem "JetBrains Mono",monospace;color:var(--dim);text-align:right}
-.layer.api{background:linear-gradient(90deg,rgba(95,212,255,.16),rgba(95,212,255,.03));border-color:rgba(95,212,255,.28)}
-.layer.infra{background:linear-gradient(90deg,rgba(157,188,255,.1),rgba(157,188,255,.02))}
+.layer.api{background:linear-gradient(90deg,rgba(216,180,254,.16),rgba(216,180,254,.03));border-color:rgba(216,180,254,.28)}
+.layer.infra{background:linear-gradient(90deg,rgba(196,181,253,.1),rgba(196,181,253,.02))}
 .arrow{text-align:center;color:var(--dim);font:600 .7rem "JetBrains Mono",monospace;letter-spacing:.12em}
 .rules{display:grid;gap:.8rem}
 .rule{display:flex;gap:.75rem;font-size:.9rem;color:var(--muted)}
 .rule b{color:var(--text);font-weight:600}
-.rule .n{font:600 .7rem "JetBrains Mono",monospace;color:var(--cyan);padding-top:.25rem}
+.rule .n{font:600 .7rem "JetBrains Mono",monospace;color:var(--orchid);padding-top:.25rem}
 
 /* stack */
 .chips{display:flex;flex-wrap:wrap;gap:.55rem}
-.chip{font:500 .8rem "JetBrains Mono",monospace;color:var(--muted);border:1px solid var(--line);background:rgba(157,188,255,.045);padding:.42rem .75rem;border-radius:999px}
-.chip b{color:var(--ice);font-weight:600}
+.chip{font:500 .8rem "JetBrains Mono",monospace;color:var(--muted);border:1px solid var(--line);background:rgba(196,181,253,.045);padding:.42rem .75rem;border-radius:999px}
+.chip b{color:var(--lavender);font-weight:600}
 
 /* endpoints */
-.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:rgba(11,21,48,.6)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:rgba(18,7,38,.6)}
 table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:620px}
-th,td{text-align:left;padding:.72rem 1rem;border-bottom:1px solid rgba(157,188,255,.09)}
-th{font:600 .68rem "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);background:rgba(157,188,255,.04)}
+th,td{text-align:left;padding:.72rem 1rem;border-bottom:1px solid rgba(196,181,253,.09)}
+th{font:600 .68rem "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);background:rgba(196,181,253,.04)}
 tr:last-child td{border-bottom:0}
-td code{font-size:.82rem;color:var(--ice)}
+td code{font-size:.82rem;color:var(--lavender)}
 .m{display:inline-block;min-width:52px;text-align:center;font:600 .66rem "JetBrains Mono",monospace;padding:.2rem .45rem;border-radius:6px}
-.m.get{background:rgba(61,220,151,.14);color:#7df0bd}
-.m.post{background:rgba(95,212,255,.14);color:#8fe6ff}
-.m.put{background:rgba(255,196,84,.14);color:#ffd28c}
-.m.patch{background:rgba(255,140,105,.14);color:#ffb199}
-.m.del{background:rgba(255,105,120,.14);color:#ff9fac}
+.m.get{background:rgba(110,231,183,.14);color:#86EFAC}
+.m.post{background:rgba(216,180,254,.14);color:#D8B4FE}
+.m.put{background:rgba(252,211,77,.14);color:#FCD34D}
+.m.patch{background:rgba(253,186,116,.14);color:#FDBA74}
+.m.del{background:rgba(244,114,182,.16);color:#F9A8D4}
 
 /* accounts */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
 @media(max-width:840px){.split{grid-template-columns:1fr}}
 .note{font-size:.8rem;color:var(--dim);margin-top:.8rem}
-.pass{font:600 .9rem "JetBrains Mono",monospace;color:var(--cyan);background:rgba(95,212,255,.08);border:1px solid rgba(95,212,255,.22);padding:.2rem .5rem;border-radius:6px}
+.pass{font:600 .9rem "JetBrains Mono",monospace;color:var(--orchid);background:rgba(216,180,254,.08);border:1px solid rgba(216,180,254,.22);padding:.2rem .5rem;border-radius:6px}
 
 /* terminal */
-.term{background:#040914;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px -40px #000}
-.term-bar{display:flex;align-items:center;gap:.4rem;padding:.6rem .9rem;border-bottom:1px solid var(--line);background:rgba(157,188,255,.04)}
-.dot{width:10px;height:10px;border-radius:50%;background:#2b3a5e}
+.term{background:#05010C;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px -40px #000}
+.term-bar{display:flex;align-items:center;gap:.4rem;padding:.6rem .9rem;border-bottom:1px solid var(--line);background:rgba(196,181,253,.04)}
+.dot{width:10px;height:10px;border-radius:50%;background:#3A2B5E}
 .dot:nth-child(1){background:#ff5f57}.dot:nth-child(2){background:#febc2e}.dot:nth-child(3){background:#28c840}
 .term-bar span{margin-left:auto;font:500 .68rem "JetBrains Mono",monospace;color:var(--dim)}
-.term pre{margin:0;padding:1.05rem 1.15rem;font-size:.76rem;line-height:1.75;color:#cfdcff;overflow-x:auto}
-.term .p{color:var(--cyan)}.term .k{color:#ff9fac}.term .s{color:#7df0bd}.term .c{color:var(--dim)}
+.term pre{margin:0;padding:1.05rem 1.15rem;font-size:.76rem;line-height:1.75;color:#DCD0F5;overflow-x:auto}
+.term .p{color:var(--orchid)}.term .k{color:#F9A8D4}.term .s{color:#86EFAC}.term .c{color:var(--dim)}
 
 /* timeline */
 .lineage{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
 @media(max-width:760px){.lineage{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.lineage{grid-template-columns:1fr}}
-.lin{border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;background:rgba(157,188,255,.03)}
+.lin{border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;background:rgba(196,181,253,.03)}
 .lin b{display:block;font:600 .85rem Sora,sans-serif}
 .lin span{font-size:.78rem;color:var(--dim)}
 
 /* cta */
-.cta{text-align:center;border:1px solid var(--line);border-radius:26px;padding:3rem 1.5rem;background:radial-gradient(700px 280px at 50% -20%,rgba(65,105,225,.28),transparent 70%),linear-gradient(180deg,rgba(157,188,255,.05),transparent)}
+.cta{text-align:center;border:1px solid var(--line);border-radius:26px;padding:3rem 1.5rem;background:radial-gradient(700px 280px at 50% -20%,rgba(124,58,237,.28),transparent 70%),linear-gradient(180deg,rgba(196,181,253,.05),transparent)}
 .cta h2{font-size:clamp(1.7rem,3.4vw,2.5rem);margin-bottom:.8rem}
 .cta p{color:var(--muted);max-width:36rem;margin:0 auto 1.6rem}
 
@@ -205,16 +329,16 @@ footer{border-top:1px solid var(--line);padding:2rem 0 2.6rem;margin-top:2rem}
 </head>
 <body>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
-<div class="bg" aria-hidden="true"></div>
+<div class="bg" aria-hidden="true"><span class="stars"></span></div>
 
 <header>
   <div class="wrap nav">
     <a class="brand" href="#topo">
       <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-        <circle cx="24" cy="24" r="7" fill="#5FD4FF"/>
-        <circle cx="24" cy="24" r="7" stroke="#9DBCFF" stroke-opacity=".5"/>
-        <ellipse cx="24" cy="24" rx="20" ry="9" stroke="#9DBCFF" stroke-opacity=".75" transform="rotate(-28 24 24)"/>
-        <ellipse cx="24" cy="24" rx="20" ry="9" stroke="#5FD4FF" stroke-opacity=".4" transform="rotate(38 24 24)"/>
+        <circle cx="24" cy="24" r="7" fill="#D8B4FE"/>
+        <circle cx="24" cy="24" r="7" stroke="#C4B5FD" stroke-opacity=".5"/>
+        <ellipse cx="24" cy="24" rx="20" ry="9" stroke="#C4B5FD" stroke-opacity=".75" transform="rotate(-28 24 24)"/>
+        <ellipse cx="24" cy="24" rx="20" ry="9" stroke="#D8B4FE" stroke-opacity=".4" transform="rotate(38 24 24)"/>
         <circle cx="39" cy="15" r="2.4" fill="#fff"/>
       </svg>
       <span>Nebula<small>.NET 10 · MIT</small></span>
@@ -238,7 +362,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0 2.6rem;margin-top:2rem}
       <div>
         <p class="eyebrow">// Plataforma acadêmica modular · .NET 10</p>
         <h1>A vida acadêmica<br><span class="grad">em um só lugar.</span></h1>
-        <p class="lead">Seis contextos — identidade, acadêmico, marketplace, grupos, avaliação e agenda — em um monólito modular com Clean Architecture, JWT e testes de ponta a ponta.</p>
+        <p class="lead">Seis contextos: identidade, acadêmico, marketplace, grupos, avaliação e agenda, em um monólito modular com Clean Architecture, JWT e testes de ponta a ponta.</p>
         <div class="actions">
           <a class="btn btn-primary" href="https://github.com/JNeves07/Nebula" target="_blank" rel="noopener">Ver código no GitHub</a>
           <a class="btn btn-ghost" href="#arquitetura">Como foi construído</a>
@@ -257,9 +381,9 @@ footer{border-top:1px solid var(--line);padding:2rem 0 2.6rem;margin-top:2rem}
         <div class="ring r3"></div>
         <div class="core">
           <svg viewBox="0 0 48 48" fill="none">
-            <circle cx="24" cy="24" r="6" fill="#5FD4FF"/>
-            <ellipse cx="24" cy="24" rx="18" ry="8" stroke="#9DBCFF" stroke-opacity=".85" transform="rotate(-26 24 24)"/>
-            <ellipse cx="24" cy="24" rx="18" ry="8" stroke="#5FD4FF" stroke-opacity=".5" transform="rotate(40 24 24)"/>
+            <circle cx="24" cy="24" r="6" fill="#D8B4FE"/>
+            <ellipse cx="24" cy="24" rx="18" ry="8" stroke="#C4B5FD" stroke-opacity=".85" transform="rotate(-26 24 24)"/>
+            <ellipse cx="24" cy="24" rx="18" ry="8" stroke="#D8B4FE" stroke-opacity=".5" transform="rotate(40 24 24)"/>
             <circle cx="37" cy="16" r="2" fill="#fff"/>
           </svg>
         </div>
@@ -272,7 +396,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0 2.6rem;margin-top:2rem}
       <div class="sec-head">
         <p class="eyebrow">// Os seis contextos</p>
         <h2>Um produto, seis domínios bem separados</h2>
-        <p>Cada contexto tem entidades, regras e serviços próprios. As fronteiras vivem no código — não na rede — e o dashboard costura tudo em uma única visão.</p>
+        <p>Cada contexto tem entidades, regras e serviços próprios. As fronteiras vivem no código, não na rede, e o dashboard costura tudo em uma única visão.</p>
       </div>
       <div class="grid modules">
         <article class="card">
@@ -327,7 +451,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0 2.6rem;margin-top:2rem}
         <div>
           <p class="eyebrow">// Dashboard</p>
           <h2>Uma visão que costura os seis contextos</h2>
-          <p>O <code>/api/dashboard</code> agrega o estado do aluno em uma única resposta — sem o cliente precisar orquestrar seis chamadas.</p>
+          <p>O <code>/api/dashboard</code> agrega o estado do aluno em uma única resposta, sem o cliente precisar orquestrar seis chamadas.</p>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg>Média ponderada, matrículas ativas e concluídas</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg>Tarefas abertas, atrasadas e que vencem hoje</li>
@@ -364,7 +488,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0 2.6rem;margin-top:2rem}
           <div class="layer infra"><b>Nebula.Infrastructure</b><span>EF Core · SQLite · PBKDF2 · JWT</span></div>
         </div>
         <div class="rules">
-          <div class="rule"><span class="n">01</span><span><b>Domínio rico.</b> Nota inválida, autoaprovação, excesso de tentativas e vaga estourada são barradas nas entidades — e testadas sem banco.</span></div>
+          <div class="rule"><span class="n">01</span><span><b>Domínio rico.</b> Nota inválida, autoaprovação, excesso de tentativas e vaga estourada são barradas nas entidades e testadas sem banco.</span></div>
           <div class="rule"><span class="n">02</span><span><b>Monólito modular.</b> Seis contextos separados por pastas e agregados, com um único processo e um único deploy.</span></div>
           <div class="rule"><span class="n">03</span><span><b>SQLite por padrão.</b> Zero configuração para rodar; trocar para PostgreSQL é decisão de infraestrutura, não de domínio.</span></div>
           <div class="rule"><span class="n">04</span><span><b>Falhas padronizadas.</b> ProblemDetails em toda a API, com códigos e mensagens consistentes.</span></div>
@@ -421,7 +545,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0 2.6rem;margin-top:2rem}
         <div>
           <p class="eyebrow">// Rodar em 1 minuto</p>
           <h2 style="font-size:clamp(1.6rem,3vw,2.2rem);margin:.6rem 0 .9rem">Clone, rode, explore</h2>
-          <p style="color:var(--muted);margin:0 0 1rem">A API sobe com SQLite, cria o schema e popula um ambiente de demonstração na primeira execução — sem configuração externa.</p>
+          <p style="color:var(--muted);margin:0 0 1rem">A API sobe com SQLite, cria o schema e popula um ambiente de demonstração na primeira execução, sem configuração externa.</p>
           <div class="term">
             <div class="term-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>bash</span></div>
             <pre><span class="c"># clonar e rodar</span>
