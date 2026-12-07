@@ -77,7 +77,10 @@ python scripts/smoke_api.py \
 A cota de autenticação é de 20 requisições por minuto. Rode esse modo contra uma
 instância recém-iniciada ou aguarde a janela zerar.
 
-## 4. Publicar com HTTPS
+## 4. Publicar com HTTPS (t?nel tempor?rio)
+
+Para demonstra??o r?pida sem dom?nio pr?prio, use um Quick Tunnel do Cloudflare.
+Para produ??o com URL est?vel no Azure, veja `deploy/azure/README.md`.
 
 Atrás de um proxy que termina TLS, ajuste o `.env`:
 

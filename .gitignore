@@ -39,3 +39,7 @@ logs/
 coverage/
 coverage.*
 TestResults/
+
+# Azure local deploy parameters (may contain secrets)
+deploy/azure/main.parameters.jsonc
+deploy/azure/*.parameters.local.jsonc

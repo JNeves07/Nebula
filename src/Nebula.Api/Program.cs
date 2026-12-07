@@ -31,10 +31,23 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
     options.ForwardLimit = 1;
     options.KnownProxies.Clear();
     options.KnownIPNetworks.Clear();
-    options.KnownIPNetworks.Add(new System.Net.IPNetwork(System.Net.IPAddress.Loopback, 8));
-    options.KnownIPNetworks.Add(new System.Net.IPNetwork(System.Net.IPAddress.IPv6Loopback, 128));
-    options.KnownIPNetworks.Add(new System.Net.IPNetwork(System.Net.IPAddress.Parse("10.0.0.0"), 8));
-    options.KnownIPNetworks.Add(new System.Net.IPNetwork(System.Net.IPAddress.Parse("172.16.0.0"), 12));
+
+    var trustAllForwardedHeaders = builder.Configuration.GetValue("Security:TrustAllForwardedHeaders", false);
+    if (trustAllForwardedHeaders)
+    {
+        // Use only when the app is reachable exclusively through a trusted reverse proxy
+        // (for example Azure Container Apps ingress).
+        options.KnownIPNetworks.Add(new System.Net.IPNetwork(System.Net.IPAddress.Any, 0));
+        options.KnownIPNetworks.Add(new System.Net.IPNetwork(System.Net.IPAddress.IPv6Any, 0));
+    }
+    else
+    {
+        options.KnownIPNetworks.Add(new System.Net.IPNetwork(System.Net.IPAddress.Loopback, 8));
+        options.KnownIPNetworks.Add(new System.Net.IPNetwork(System.Net.IPAddress.IPv6Loopback, 128));
+        options.KnownIPNetworks.Add(new System.Net.IPNetwork(System.Net.IPAddress.Parse("10.0.0.0"), 8));
+        options.KnownIPNetworks.Add(new System.Net.IPNetwork(System.Net.IPAddress.Parse("172.16.0.0"), 12));
+        options.KnownIPNetworks.Add(new System.Net.IPNetwork(System.Net.IPAddress.Parse("192.168.0.0"), 16));
+    }
 });
 
 builder.Services.AddControllers();
@@ -133,12 +146,20 @@ builder.Services.AddAuthorization(options =>
 });
 
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
+allowedOrigins = allowedOrigins
+    .SelectMany(value => value.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+    .Where(value => !string.IsNullOrWhiteSpace(value))
+    .Distinct(StringComparer.OrdinalIgnoreCase)
+    .ToArray();
+
 if (allowedOrigins.Length > 0)
 {
     builder.Services.AddCors(options =>
     {
         options.AddPolicy("web", policy =>
-            policy.WithOrigins(allowedOrigins).AllowAnyHeader().AllowAnyMethod());
+            policy.WithOrigins(allowedOrigins)
+                .AllowAnyHeader()
+                .AllowAnyMethod());
     });
 }
 

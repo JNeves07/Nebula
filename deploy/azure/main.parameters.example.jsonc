@@ -1,0 +1,30 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "name": {
+      "value": "nebula"
+    },
+    "location": {
+      "value": "brazilsouth"
+    },
+    "image": {
+      "value": "ghcr.io/jneves07/nebula:latest"
+    },
+    "jwtKey": {
+      "value": "REPLACE_WITH_A_RANDOM_32_BYTE_SECRET"
+    },
+    "seedDemoPassword": {
+      "value": "REPLACE_WITH_A_STRONG_DEMO_PASSWORD"
+    },
+    "swaggerEnabled": {
+      "value": true
+    },
+    "seedEnabled": {
+      "value": true
+    },
+    "corsAllowedOrigins": {
+      "value": "https://jneves07.github.io"
+    }
+  }
+}

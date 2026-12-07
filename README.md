@@ -160,6 +160,169 @@ Passo a passo de operação, backup, HTTPS e túnel em [DEPLOY.md](DEPLOY.md).
 | `SWAGGER_ENABLED` | `false` | Expõe a documentação OpenAPI |
 | `SEED_ENABLED` | `false` | Cria contas e dados de demonstração apenas em banco vazio |
 | `REQUIRE_HTTPS` | `true` | Exige `X-Forwarded-Proto: https` e envia HSTS; `/health` fica isento para o healthcheck local |
+| `Cors__AllowedOrigins__0` | vazio | Origem liberada para o front (por ?ndice ou valores separados por v?rgula) |
+| `Security__TrustAllForwardedHeaders` | `false` | Confia em `X-Forwarded-*` de qualquer proxy; use apenas quando a API estiver acess?vel somente por um ingress/proxy confi?vel (ex.: Azure Container Apps) |<div align="center">
+
+# 🌌 Nebula
+
+**Plataforma modular de vida acadêmica, do primeiro login à entrega do trabalho de conclusão.**
+
+[![CI](https://github.com/JNeves07/Nebula/actions/workflows/ci.yml/badge.svg)](https://github.com/JNeves07/Nebula/actions/workflows/ci.yml)
+[![.NET](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com)
+[![C#](https://img.shields.io/badge/C%23-14-239120?logo=csharp&logoColor=white)](https://learn.microsoft.com/dotnet/csharp/)
+[![license](https://img.shields.io/badge/licen%C3%A7a-MIT-2ea44f)](LICENSE)
+[![testes](https://img.shields.io/badge/testes-53%20verdes-success)](#testes)
+[![site](https://img.shields.io/badge/site-jneves07.github.io%2FNebula-4169E1)](https://jneves07.github.io/Nebula/)
+
+**🌐 Apresentação do projeto:** <https://jneves07.github.io/Nebula/>
+
+</div>
+
+---
+
+## O problema
+
+A rotina de um estudante universitário vive espalhada: um sistema para matrícula,
+outro para notas, uma planilha para prazos, um grupo de mensagens para o trabalho
+em equipe, um mural para vender o livro usado e uma pilha de e-mails para a
+entrega do TCC. Cada ferramenta enxerga um pedaço da mesma pessoa.
+
+O **Nebula** parte de outra premissa: **um único contexto de identidade** e seis
+módulos que conversam entre si. O mesmo aluno que se matricula em Estruturas de
+Dados é o que entra no grupo de estudos, reserva o livro de Cálculo, cria a
+proposta do projeto final, acompanha a revisão do relatório e vê tudo isso
+resumido em um painel.
+
+É um **monólito modular** em .NET 10: simples de executar como um processo,
+organizado para que cada módulo possa evoluir (ou sair) sem arrastar os outros.
+
+## Arquitetura
+
+```mermaid
+flowchart TB
+    subgraph Cliente
+        UI[Web / Mobile / cURL]
+    end
+
+    subgraph API["Nebula.Api"]
+        MW[ExceptionHandlingMiddleware]
+        JWT[Autenticação JWT + Policies]
+        SW[Swagger / OpenAPI]
+    end
+
+    subgraph APP["Nebula.Application"]
+        DASH[DashboardService]
+        S1[IdentityService]
+        S2[AcademicService]
+        S3[MarketplaceService]
+        S4[StudyGroupService]
+        S5[EvaluationService]
+        S6[AgendaService]
+    end
+
+    subgraph DOMAIN["Nebula.Domain"]
+        D1[Identidade]
+        D2[Acadêmico]
+        D3[Marketplace]
+        D4[Grupos]
+        D5[Avaliação]
+        D6[Agenda]
+    end
+
+    subgraph INFRA["Nebula.Infrastructure"]
+        EF[(EF Core + SQLite)]
+        SEC[PBKDF2 + JWT]
+        SEED[DbSeeder]
+    end
+
+    UI --> API
+    API --> APP
+    APP --> DOMAIN
+    APP --> INFRA
+    INFRA --> EF
+    S1 --> SEC
+    DASH -.costura.-> S1 & S2 & S3 & S4 & S5 & S6
+```
+
+**Regra de dependência:** `Api → Application → Domain` e `Infrastructure → Application`.
+O domínio não conhece EF Core, ASP.NET, JWT nem banco de dados. As decisões de
+persistência e segurança ficam nas bordas.
+
+## Os seis módulos
+
+| Módulo | Responsabilidade | O que o domínio garante |
+| --- | --- | --- |
+| **Identidade** | Contas, papéis (`Student`, `Professor`, `Coordinator`, `Admin`), login, refresh token, desativação | E-mail normalizado e único, política de senha forte, refresh token com hash, desativar conta revoga todas as sessões |
+| **Acadêmico** | Disciplinas, matrículas, notas e conclusão | Código de disciplina normalizado, nota entre 0 e 10, matrícula única por aluno/disciplina, média ponderada por créditos |
+| **Marketplace** | Anúncios de venda, troca e doação de material acadêmico | Venda exige preço positivo; troca e doação não aceitam preço; ninguém reserva o próprio anúncio; só vendedor ou comprador concluem/cancelam |
+| **Grupos** | Grupos de estudo com capacidade, modalidade e encontros | Dono entra automaticamente e não pode sair, capacidade é limite rígido, grupo presencial exige local |
+| **Avaliação** | Propostas de projeto, orientador, relatórios com revisão e auditoria | Proposta só é aprovada após submissão e orientador; relatório segue rascunho → submetido → em análise → aprovado/ajustes/rejeitado; máximo de 3 tentativas; comentários internos invisíveis ao aluno |
+| **Agenda** | Tarefas pessoais com prioridade, prazo e categoria | Título mínimo, conclusão idempotente (não conclui duas vezes), detecção de atraso, reabertura limpa |
+
+O **Dashboard** não é um sétimo módulo: é a camada que lê os seis contextos e
+devolve uma visão única: matrículas ativas, média ponderada, tarefas do dia,
+grupos, anúncios e relatórios pendentes.
+
+## Stack
+
+- **.NET 10 / C# 14**: minimal hosting, `ProblemDetails`, OpenAPI
+- **ASP.NET Core**: controllers REST, políticas de autorização por papel
+- **EF Core 10 + SQLite**: banco local pronto para rodar, com `DateTimeOffset` serializado de forma ordenável
+- **JWT Bearer**: access token curto + refresh token rotativo persistido com hash
+- **PBKDF2-SHA256**: 100 000 iterações, salt aleatório, comparação em tempo constante
+- **xUnit**: testes de domínio + integração ponta a ponta com `WebApplicationFactory`
+- **Docker**: imagem multi-stage, usuário sem privilégios e `docker-compose` com volume persistente
+
+## Como rodar
+
+### Desenvolvimento local
+
+```bash
+git clone https://github.com/JNeves07/Nebula.git
+cd Nebula
+dotnet run --project src/Nebula.Api
+```
+
+No ambiente `Development`, a API sobe em `http://localhost:5080`, cria o banco
+`nebula.db` e popula o ambiente de demonstração. Swagger e seed ficam ligados.
+
+- Swagger: <http://localhost:5080/swagger>
+- Health check: <http://localhost:5080/health>
+- Senha das contas de demonstração: `Nebula@123`
+
+### Docker com configuração segura
+
+Copie o exemplo e gere segredos próprios:
+
+```bash
+cp .env.example .env
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
+
+Preencha `JWT_KEY` e `SEED_DEMO_PASSWORD` com valores distintos. Depois:
+
+```bash
+docker compose up --build -d
+docker compose ps
+curl -fsS http://127.0.0.1:8080/health
+```
+
+A API escuta apenas em `127.0.0.1:8080`, e o banco fica no volume
+`nebula-data`. O container roda sem privilégios, com sistema de arquivos
+somente leitura, `cap_drop: ALL`, `no-new-privileges`, limites de memória e de
+processos. Seed e Swagger ficam desligados por padrão em produção.
+
+Passo a passo de operação, backup, HTTPS e túnel em [DEPLOY.md](DEPLOY.md).
+
+### Variáveis de ambiente
+
+| Variável | Padrão em produção | Uso |
+| --- | --- | --- |
+| `JWT_KEY` | obrigatória | Chave HMAC do access token, com pelo menos 32 bytes |
+| `SEED_DEMO_PASSWORD` | vazia | Senha das contas fictícias, obrigatória se o seed estiver ligado e com 12 ou mais caracteres em produção |
+| `SWAGGER_ENABLED` | `false` | Expõe a documentação OpenAPI |
+| `SEED_ENABLED` | `false` | Cria contas e dados de demonstração apenas em banco vazio |
+| `REQUIRE_HTTPS` | `true` | Exige `X-Forwarded-Proto: https` e envia HSTS; `/health` fica isento para o healthcheck local |
 | `Cors__AllowedOrigins__0` | vazio | Origem liberada para o front, repetível por índice |
 
 ### Publicação com HTTPS
@@ -171,11 +334,14 @@ Cloudflare, que termina o TLS e encaminha para o container local:
 cloudflared tunnel --url http://127.0.0.1:8080 --no-autoupdate
 ```
 
-O Cloudflare envia `X-Forwarded-Proto: https`; a API confia nesse cabeçalho
-apenas para loopback e redes privadas do Docker, com limite de um salto. A URL
-`https://*.trycloudflare.com` é temporária e muda a cada reinício, então não
-deve ser fixada no repositório. Para um domínio próprio, use um túnel nomeado
-ou um proxy reverso com certificado.
+O Cloudflare envia `X-Forwarded-Proto: https`. Com a configura??o padr?o, a API
+confia nesse cabe?alho apenas para loopback e redes privadas locais, com limite
+de um salto. Em Azure Container Apps, o template ativa
+`Security__TrustAllForwardedHeaders=true` porque a API fica atr?s do ingress
+gerenciado. A URL `https://*.trycloudflare.com` ? tempor?ria e muda a cada
+rein?cio, ent?o n?o deve ser fixada no reposit?rio. Para um dom?nio est?vel,
+use Azure Container Apps (ver `deploy/azure/README.md`) ou um t?nel/proxy
+nomeado com certificado.
 
 Com `REQUIRE_HTTPS=true`, chamadas sem TLS recebem `400 https_required`, e as
 respostas HTTPS incluem `Strict-Transport-Security`.
