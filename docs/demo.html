@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nebula | Prévia da interface</title>
+<meta name="description" content="Prévia estática da interface do Nebula: visão do aluno, do professor e da coordenação, com dados de exemplo e sem chamadas de API.">
+<meta name="theme-color" content="#07030F">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07030F; --bg2:#0B0518; --card:#120726; --card2:#190A33;
+  --line:rgba(196,181,253,.14); --line2:rgba(196,181,253,.28);
+  --text:#F5F0FF; --muted:#BCADD9; --dim:#8B7AAB;
+  --violet:#6D28D9; --lavender:#C4B5FD; --orchid:#D8B4FE;
+  --success:#6EE7B7; --warn:#FCD34D; --danger:#FCA5A5;
+  --radius:16px; --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; min-height:100vh; background:var(--bg); color:var(--text);
+  font:400 15px/1.6 Inter,system-ui,sans-serif; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1;
+  background:
+    radial-gradient(900px 620px at 82% -12%,rgba(124,58,237,.28),transparent 62%),
+    radial-gradient(760px 560px at 4% 6%,rgba(216,180,254,.10),transparent 55%),
+    radial-gradient(820px 640px at 50% 112%,rgba(109,40,217,.18),transparent 62%),
+    linear-gradient(180deg,#07030F 0%,#0B0518 55%,#07030F 100%);
+}
+a{color:var(--lavender);text-decoration:none}
+a:hover{color:#fff}
+h1,h2,h3{font-family:Sora,sans-serif;line-height:1.18;margin:0}
+button,select{font:inherit}
+.skip{position:absolute;left:-999px;top:8px;z-index:100;padding:8px 14px;border-radius:8px;background:#fff;color:#000}
+.skip:focus{left:8px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:focus-visible{outline:2px solid var(--orchid);outline-offset:3px;border-radius:6px}
+.wrap{width:min(var(--max),calc(100% - 2rem));margin-inline:auto}
+.eyebrow{margin:0;font:600 .68rem/1.4 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--orchid)}
+
+.topo{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:rgba(7,3,15,.86);backdrop-filter:blur(14px)}
+.barra{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.marca{display:flex;align-items:center;gap:10px;color:var(--text);font-family:Sora,sans-serif;font-weight:700;font-size:1.05rem}
+.marca svg{width:32px;height:32px;flex:none}
+.marca small{display:block;font:500 .62rem/1.3 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.acoes-topo{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.selo{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid rgba(110,231,183,.35);border-radius:999px;background:rgba(110,231,183,.08);color:var(--success);font:600 .64rem/1 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+.selo::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--success)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 15px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--text);font-weight:600;font-size:.85rem;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.btn:hover{border-color:var(--orchid);color:#fff;transform:translateY(-1px)}
+.btn-sec{background:transparent}
+
+.faixa{padding:9px 0;border-bottom:1px solid var(--line);background:rgba(216,180,254,.05);color:var(--muted);font-size:.78rem}
+.faixa .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;text-align:center}
+.faixa b{color:var(--orchid);font-weight:600}
+
+.app{padding:24px 0 56px}
+.painel{display:grid;grid-template-columns:262px minmax(0,1fr);border:1px solid var(--line);border-radius:var(--radius);background:rgba(13,5,24,.62);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.lateral{padding:20px 18px;border-right:1px solid var(--line);background:rgba(25,10,51,.42);display:flex;flex-direction:column;gap:18px}
+.perfil{display:flex;align-items:center;gap:11px}
+.avatar{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,var(--violet),#A855F7);font:700 .8rem "JetBrains Mono",monospace;color:#fff;border:1px solid rgba(255,255,255,.22)}
+.perfil b{display:block;font-size:.92rem;line-height:1.3}
+.perfil span{display:block;color:var(--dim);font-size:.74rem;line-height:1.4}
+.campo{display:grid;gap:6px;color:var(--muted);font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.campo select{width:100%;padding:9px 10px;border:1px solid var(--line2);border-radius:9px;background:var(--card);color:var(--text);font-size:.86rem;text-transform:none;letter-spacing:0}
+.menu{display:flex;flex-direction:column;gap:4px}
+.menu button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:9px 11px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--muted);font-size:.86rem;text-align:left;cursor:pointer}
+.menu button:hover{background:rgba(216,180,254,.06);color:var(--text)}
+.menu button[aria-current="page"]{border-color:var(--line2);background:rgba(109,40,217,.22);color:#fff;font-weight:600}
+.menu button[aria-current="page"]::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--orchid)}
+.nota-lateral{margin:auto 0 0;color:var(--dim);font-size:.72rem;line-height:1.55;border-top:1px solid var(--line);padding-top:14px}
+
+.conteudo{padding:26px 28px 32px;min-width:0}
+.cabecalho{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:22px}
+.cabecalho h1{margin:6px 0 5px;font-size:clamp(1.5rem,2.4vw,2rem);letter-spacing:-.02em}
+.cabecalho p{margin:0;color:var(--muted);font-size:.88rem}
+.atualizado{flex:none;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--dim);font:500 .66rem "JetBrains Mono",monospace}
+
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.kpi{padding:14px 15px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,rgba(25,10,51,.7),rgba(18,7,38,.5))}
+.kpi span{display:block;color:var(--dim);font:600 .64rem "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.kpi strong{display:block;margin:7px 0 2px;font:700 1.62rem/1.1 Sora,sans-serif;letter-spacing:-.02em}
+.kpi small{color:var(--muted);font-size:.72rem}
+
+.grade{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px}
+.unico{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.cartao{border:1px solid var(--line);border-radius:12px;background:rgba(18,7,38,.55);padding:16px 17px;min-width:0}
+.cartao h2{margin:0 0 12px;font-size:.98rem;letter-spacing:-.01em}
+.lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.item{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0;padding-top:2px}
+.item-txt{min-width:0}
+.item-txt b{display:block;font-size:.86rem;font-weight:600;line-height:1.4}
+.item-txt span{display:block;color:var(--dim);font-size:.74rem;line-height:1.5;margin-top:2px}
+.status{flex:none;display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;font:600 .62rem/1.5 "JetBrains Mono",monospace;letter-spacing:.03em;white-space:nowrap}
+.status::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.status.aberto{background:rgba(196,181,253,.10);color:var(--lavender);border:1px solid rgba(196,181,253,.28)}
+.status.urgente{background:rgba(252,211,77,.10);color:var(--warn);border:1px solid rgba(252,211,77,.30)}
+.status.ok{background:rgba(110,231,183,.10);color:var(--success);border:1px solid rgba(110,231,183,.28)}
+.status.neutro{background:rgba(255,255,255,.04);color:var(--muted);border:1px solid var(--line)}
+
+.tabela-wrap{overflow-x:auto;margin:0 -4px}
+table{width:100%;border-collapse:collapse;font-size:.82rem;min-width:520px}
+th{text-align:left;color:var(--dim);font:600 .64rem "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;padding:0 10px 9px;border-bottom:1px solid var(--line2);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td b{font-weight:600}
+td small{display:block;color:var(--dim);font-size:.72rem}
+.numero{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
+.destaque{color:var(--orchid);font-weight:700}
+
+.agenda{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.evento{display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(25,10,51,.4)}
+.data{text-align:center;border-right:1px solid var(--line);padding-right:10px}
+.data b{display:block;font:700 1.1rem/1 Sora,sans-serif}
+.data span{display:block;color:var(--dim);font:600 .58rem "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+.evento b{display:block;font-size:.87rem}
+.evento small{display:block;color:var(--dim);font-size:.73rem;margin-top:2px}
+
+.rodape{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--dim);font-size:.76rem}
+.rodape .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.rodape a{color:var(--muted)}
+
+@media (max-width:980px){
+  .painel{grid-template-columns:1fr}
+  .lateral{border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:12px 16px;align-items:center}
+  .perfil{min-width:0}
+  .campo{grid-column:2;grid-row:1}
+  .menu{grid-column:1 / -1;flex-direction:row;flex-wrap:wrap}
+  .menu button{width:auto;flex:1 1 auto;justify-content:center}
+  .menu button[aria-current="page"]::after{display:none}
+  .nota-lateral{grid-column:1 / -1;margin:0;border-top:0;padding-top:0}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grade{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .barra{align-items:flex-start;flex-direction:column;gap:10px}
+  .acoes-topo{width:100%;justify-content:space-between}
+  .conteudo{padding:20px 16px 26px}
+  .cabecalho{flex-direction:column;gap:10px}
+  .lateral{grid-template-columns:1fr;padding:16px}
+  .campo{grid-column:1;grid-row:auto;width:100%}
+  .menu{display:grid;grid-template-columns:1fr 1fr}
+  .kpis{grid-template-columns:1fr 1fr;gap:9px}
+  .kpi strong{font-size:1.36rem}
+  .item{flex-direction:column;gap:6px}
+  .evento{grid-template-columns:46px minmax(0,1fr);gap:10px}
+  .evento .status{grid-column:2}
+  .faixa{font-size:.72rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto;transition:none!important;animation:none!important}
+  .btn:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#painel">Ir para o painel</a>
+
+<header class="topo">
+  <div class="wrap barra">
+    <a class="marca" href="index.html">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="7" fill="#D8B4FE"/>
+        <ellipse cx="24" cy="24" rx="20" ry="9" stroke="#C4B5FD" stroke-opacity=".75" transform="rotate(-28 24 24)"/>
+        <ellipse cx="24" cy="24" rx="20" ry="9" stroke="#D8B4FE" stroke-opacity=".4" transform="rotate(38 24 24)"/>
+        <circle cx="39" cy="15" r="2.4" fill="#fff"/>
+      </svg>
+      <span>Nebula<small>prévia da interface</small></span>
+    </a>
+    <div class="acoes-topo">
+      <span class="selo">dados de exemplo</span>
+      <a class="btn btn-sec" href="index.html">Voltar ao site</a>
+    </div>
+  </div>
+</header>
+
+<div class="faixa">
+  <div class="wrap">
+    <span><b>Prévia estática.</b> Nenhuma chamada de API é feita e os números são ilustrativos.</span>
+    <a href="https://github.com/JNeves07/Nebula">Ver o código e a documentação</a>
+  </div>
+</div>
+
+<main class="wrap app" id="painel" tabindex="-1">
+  <div class="painel">
+    <aside class="lateral" aria-label="Navegação da prévia">
+      <div class="perfil">
+        <span class="avatar" id="avatar" aria-hidden="true">AS</span>
+        <div>
+          <b id="perfilNome">Ana Souza</b>
+          <span id="perfilPapel">Aluna · Engenharia de Software</span>
+        </div>
+      </div>
+
+      <label class="campo" for="papel">Ver como
+        <select id="papel">
+          <option value="aluno">Aluno</option>
+          <option value="professor">Professor</option>
+          <option value="coordenacao">Coordenação</option>
+        </select>
+      </label>
+
+      <nav class="menu" aria-label="Seções do painel" id="menu">
+        <button type="button" data-secao="visao" aria-controls="corpo" aria-current="page">Visão geral</button>
+        <button type="button" data-secao="prazos" aria-controls="corpo">Prazos</button>
+        <button type="button" data-secao="turmas" aria-controls="corpo">Turmas</button>
+        <button type="button" data-secao="avaliacoes" aria-controls="corpo">Avaliações</button>
+        <button type="button" data-secao="agenda" aria-controls="corpo">Agenda</button>
+      </nav>
+
+      <p class="nota-lateral">A interface real consome <code>/api/dashboard</code> e os demais endpoints do Nebula. Aqui os dados são fixos para mostrar o desenho das telas.</p>
+    </aside>
+
+    <section class="conteudo" aria-labelledby="titulo">
+      <p class="sr-only" id="anuncio" role="status" aria-live="polite"></p>
+      <div class="cabecalho">
+        <div>
+          <p class="eyebrow" id="secaoRotulo">Visão geral</p>
+          <h1 id="titulo">Bom dia, Ana</h1>
+          <p id="subtitulo">Semestre 2026.2 · 5º período</p>
+        </div>
+        <span class="atualizado">Atualizado agora</span>
+      </div>
+
+      <div class="kpis" id="kpis"></div>
+      <div id="corpo" class="grade"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <span>Nebula · monólito modular em .NET 10 · prévia com dados fictícios</span>
+    <a href="index.html">Voltar para a apresentação</a>
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+const SECOES = {
+  visao: { rotulo: "Visão geral", titulo: "", resumo: "" },
+  prazos: { rotulo: "Prazos e tarefas", titulo: "Prazos e tarefas", resumo: "O que precisa de atenção nesta semana." },
+  turmas: { rotulo: "Turmas", titulo: "Turmas do semestre", resumo: "Turmas, período e desempenho médio." },
+  avaliacoes: { rotulo: "Avaliações", titulo: "Avaliações", resumo: "Entregas e notas em um só lugar." },
+  agenda: { rotulo: "Agenda", titulo: "Agenda", resumo: "Aulas, provas e compromissos dos próximos dias." },
+};
+
+const DADOS = {
+  aluno: {
+    nome: "Ana Souza",
+    iniciais: "AS",
+    papel: "Aluna · Engenharia de Software",
+    saudacao: "Bom dia, Ana",
+    resumo: "Semestre 2026.2 · 5º período",
+    kpis: [
+      ["Média ponderada", "9,1", "4 disciplinas"],
+      ["Tarefas abertas", "3", "1 vence em 3 dias"],
+      ["Entregas concluídas", "12", "neste semestre"],
+      ["Relatórios pendentes", "1", "em avaliação"],
+    ],
+    prazos: [
+      { titulo: "Projeto final de Estruturas de Dados", meta: "Entrega em grupo · 12/12", status: "urgente" },
+      { titulo: "Relatório de laboratório de Redes", meta: "Individual · 15/12", status: "aberto" },
+      { titulo: "Autoavaliação do grupo", meta: "Formulário curto · 18/12", status: "aberto" },
+      { titulo: "Prova de Cálculo II", meta: "Presencial · 20/12, 19h", status: "neutro" },
+    ],
+    atividade: [
+      { titulo: "Nota 9,5 em Lista 4 · Grafos", meta: "Estruturas de Dados · há 2 horas", status: "ok" },
+      { titulo: "Comentário do professor no projeto", meta: "Estruturas de Dados · ontem", status: "neutro" },
+      { titulo: "Novo material publicado", meta: "Redes de Computadores · há 2 dias", status: "aberto" },
+    ],
+    turmas: [
+      { nome: "Estruturas de Dados", codigo: "ESD-204", periodo: "2026.2", alunos: "38", media: "8,7" },
+      { nome: "Redes de Computadores", codigo: "RED-310", periodo: "2026.2", alunos: "31", media: "8,2" },
+      { nome: "Cálculo II", codigo: "CAL-112", periodo: "2026.2", alunos: "52", media: "7,9" },
+      { nome: "Engenharia de Software", codigo: "ESW-220", periodo: "2026.2", alunos: "44", media: "9,0" },
+    ],
+    avaliacoes: [
+      { aluno: "Ana Souza", atividade: "Lista 4 · Grafos", nota: "9,5", situacao: "corrigido" },
+      { aluno: "Ana Souza", atividade: "Projeto final", nota: "em correção", situacao: "em avaliação" },
+      { aluno: "Ana Souza", atividade: "Relatório de Redes", nota: "aguardando", situacao: "aberto" },
+      { aluno: "Ana Souza", atividade: "Prova de Cálculo II", nota: "aguardando", situacao: "agendada" },
+    ],
+    agenda: [
+      { dia: "10", mes: "DEZ", titulo: "Aula de Estruturas de Dados", meta: "19h · Sala B-204", status: "neutro" },
+      { dia: "12", mes: "DEZ", titulo: "Entrega do projeto final", meta: "Até 23h59 · ambiente virtual", status: "urgente" },
+      { dia: "15", mes: "DEZ", titulo: "Relatório de laboratório de Redes", meta: "Até 18h · ambiente virtual", status: "aberto" },
+      { dia: "20", mes: "DEZ", titulo: "Prova de Cálculo II", meta: "19h · Auditório 2", status: "neutro" },
+    ],
+  },
+
+  professor: {
+    nome: "Carlos Lima",
+    iniciais: "CL",
+    papel: "Professor · Ciência da Computação",
+    saudacao: "Bom dia, Carlos",
+    resumo: "3 turmas ativas · 128 alunos",
+    kpis: [
+      ["Turmas ativas", "3", "neste semestre"],
+      ["Alunos", "128", "somando as turmas"],
+      ["Avaliações pendentes", "24", "entregas para corrigir"],
+      ["Média das turmas", "8,4", "ponderação atual"],
+    ],
+    prazos: [
+      { titulo: "Corrigir relatórios de Estruturas de Dados", meta: "24 entregas · 13/12", status: "urgente" },
+      { titulo: "Fechar o diário de Redes de Computadores", meta: "Notas e faltas · 19/12", status: "aberto" },
+      { titulo: "Reunião de colegiado", meta: "11/12, 14h · Sala dos professores", status: "neutro" },
+      { titulo: "Revisar plano de ensino de 2027.1", meta: "Entrega interna · 22/12", status: "aberto" },
+    ],
+    atividade: [
+      { titulo: "6 novos relatórios recebidos", meta: "Estruturas de Dados · há 1 hora", status: "aberto" },
+      { titulo: "Turma atingiu 90% de presença", meta: "Redes de Computadores · ontem", status: "ok" },
+      { titulo: "Pergunta no fórum respondida", meta: "Engenharia de Software · ontem", status: "neutro" },
+    ],
+    turmas: [
+      { nome: "Estruturas de Dados", codigo: "ESD-204", periodo: "2026.2", alunos: "38", media: "8,7" },
+      { nome: "Redes de Computadores", codigo: "RED-310", periodo: "2026.2", alunos: "31", media: "8,2" },
+      { nome: "Engenharia de Software", codigo: "ESW-220", periodo: "2026.2", alunos: "59", media: "8,3" },
+    ],
+    avaliacoes: [
+      { aluno: "Ana Souza", atividade: "Projeto final", nota: "em correção", situacao: "em avaliação" },
+      { aluno: "Bruno Lima", atividade: "Projeto final", nota: "8,0", situacao: "corrigido" },
+      { aluno: "Carla Dias", atividade: "Relatório de Redes", nota: "9,2", situacao: "corrigido" },
+      { aluno: "Davi Rocha", atividade: "Relatório de Redes", nota: "aguardando", situacao: "aberto" },
+    ],
+    agenda: [
+      { dia: "10", mes: "DEZ", titulo: "Estruturas de Dados", meta: "19h · Sala B-204", status: "neutro" },
+      { dia: "11", mes: "DEZ", titulo: "Reunião de colegiado", meta: "14h · Sala dos professores", status: "aberto" },
+      { dia: "13", mes: "DEZ", titulo: "Prazo de correção dos relatórios", meta: "24 entregas", status: "urgente" },
+      { dia: "19", mes: "DEZ", titulo: "Fechamento do diário", meta: "Notas e faltas do semestre", status: "aberto" },
+    ],
+  },
+
+  coordenacao: {
+    nome: "Helena Prado",
+    iniciais: "HP",
+    papel: "Coordenação · Ciência da Computação",
+    saudacao: "Bom dia, Helena",
+    resumo: "4 cursos · 18 turmas · 612 alunos ativos",
+    kpis: [
+      ["Cursos", "4", "graduação e tecnólogo"],
+      ["Turmas", "18", "no semestre atual"],
+      ["Alunos ativos", "612", "matrículas regulares"],
+      ["Pendências", "7", "casos para revisar"],
+    ],
+    prazos: [
+      { titulo: "Fechar o semestre letivo no sistema", meta: "18 turmas · 22/12", status: "urgente" },
+      { titulo: "Revisar 7 solicitações de matrícula", meta: "Casos encaminhados · 15/12", status: "aberto" },
+      { titulo: "Relatório de indicadores para a direção", meta: "Consolidação interna · 20/12", status: "aberto" },
+      { titulo: "Reunião com coordenadores de curso", meta: "12/12, 10h · Sala 1", status: "neutro" },
+    ],
+    atividade: [
+      { titulo: "3 turmas com média abaixo de 6,0", meta: "Alerta pedagógico emitido · há 3 horas", status: "urgente" },
+      { titulo: "Plano de recuperação aprovado", meta: "Cálculo I · ontem", status: "ok" },
+      { titulo: "Nova solicitação de matrícula", meta: "Transferência externa · ontem", status: "aberto" },
+    ],
+    turmas: [
+      { nome: "Estruturas de Dados", codigo: "ESD-204", periodo: "2026.2", alunos: "38", media: "8,7" },
+      { nome: "Redes de Computadores", codigo: "RED-310", periodo: "2026.2", alunos: "31", media: "8,2" },
+      { nome: "Cálculo I", codigo: "CAL-101", periodo: "2026.2", alunos: "64", media: "6,4" },
+      { nome: "Banco de Dados", codigo: "BDD-230", periodo: "2026.2", alunos: "47", media: "7,8" },
+      { nome: "Engenharia de Software", codigo: "ESW-220", periodo: "2026.2", alunos: "59", media: "8,3" },
+    ],
+    avaliacoes: [
+      { aluno: "Cálculo I · 3 turmas", atividade: "Média abaixo do mínimo", nota: "6,4", situacao: "em avaliação" },
+      { aluno: "Redes · 2 turmas", atividade: "Revisão de avaliação", nota: "solicitada", situacao: "aberto" },
+      { aluno: "Engenharia · 4 turmas", atividade: "Fechamento de notas", nota: "94%", situacao: "corrigido" },
+      { aluno: "Banco de Dados · 2 turmas", atividade: "Ajuste de plano", nota: "8,0", situacao: "aplicado" },
+    ],
+    agenda: [
+      { dia: "11", mes: "DEZ", titulo: "Comitê pedagógico", meta: "9h · Sala de reuniões", status: "neutro" },
+      { dia: "12", mes: "DEZ", titulo: "Reunião com coordenadores", meta: "10h · Sala 1", status: "aberto" },
+      { dia: "15", mes: "DEZ", titulo: "Prazo das solicitações de matrícula", meta: "7 casos pendentes", status: "urgente" },
+      { dia: "22", mes: "DEZ", titulo: "Fechamento do semestre", meta: "18 turmas · sistema acadêmico", status: "aberto" },
+    ],
+  },
+};
+
+const $ = (seletor, raiz = document) => raiz.querySelector(seletor);
+let papelAtual = "aluno";
+let secaoAtual = "visao";
+let primeiroRender = true;
+
+function criar(tag, classe, texto) {
+  const elemento = document.createElement(tag);
+  if (classe) elemento.className = classe;
+  if (texto != null) elemento.textContent = texto;
+  return elemento;
+}
+
+function seloStatus(item) {
+  const rotulo = item.status === "urgente" ? "atenção"
+    : item.status === "ok" ? "concluído"
+      : item.status === "aberto" ? "aberto" : "previsto";
+  return criar("span", "status " + item.status, rotulo);
+}
+
+function cartaoPrazos(titulo, itens) {
+  const cartao = criar("div", "cartao");
+  cartao.append(criar("h2", null, titulo));
+  const lista = criar("ul", "lista");
+  for (const item of itens) {
+    const li = criar("li", "item");
+    const texto = criar("div", "item-txt");
+    texto.append(criar("b", null, item.titulo), criar("span", null, item.meta));
+    li.append(texto, seloStatus(item));
+    lista.append(li);
+  }
+  cartao.append(lista);
+  return cartao;
+}
+
+function cartaoTabela(titulo, colunas, linhas) {
+  const cartao = criar("div", "cartao");
+  cartao.append(criar("h2", null, titulo));
+  const wrap = criar("div", "tabela-wrap");
+  const tabela = criar("table");
+  const thead = document.createElement("thead");
+  const trCabecalho = document.createElement("tr");
+  for (const coluna of colunas) {
+    const th = criar("th", null, coluna);
+    th.scope = "col";
+    trCabecalho.append(th);
+  }
+  thead.append(trCabecalho);
+  const tbody = document.createElement("tbody");
+  for (const linha of linhas) {
+    const tr = document.createElement("tr");
+    for (const celula of linha) {
+      const td = document.createElement("td");
+      if (celula instanceof Node) td.append(celula);
+      else td.textContent = celula;
+      tr.append(td);
+    }
+    tbody.append(tr);
+  }
+  tabela.append(thead, tbody);
+  wrap.append(tabela);
+  cartao.append(wrap);
+  return cartao;
+}
+
+function cartaoAgenda(itens) {
+  const cartao = criar("div", "cartao");
+  cartao.append(criar("h2", null, "Próximos compromissos"));
+  const lista = criar("ul", "agenda");
+  for (const item of itens) {
+    const li = criar("li", "evento");
+    const data = criar("div", "data");
+    data.append(criar("b", null, item.dia), criar("span", null, item.mes));
+    const texto = criar("div");
+    texto.append(criar("b", null, item.titulo), criar("small", null, item.meta));
+    li.append(data, texto, seloStatus(item));
+    lista.append(li);
+  }
+  cartao.append(lista);
+  return cartao;
+}
+
+function notaComStatus(nota, situacao) {
+  const frag = document.createDocumentFragment();
+  frag.append(criar("span", "numero destaque", nota));
+  frag.append(criar("small", null, situacao));
+  return frag;
+}
+
+function renderKpis(dados) {
+  const host = $("#kpis");
+  host.replaceChildren();
+  for (const [rotulo, valor, nota] of dados.kpis) {
+    const kpi = criar("div", "kpi");
+    kpi.append(criar("span", null, rotulo), criar("strong", null, valor), criar("small", null, nota));
+    host.append(kpi);
+  }
+}
+
+function renderCorpo(dados) {
+  const host = $("#corpo");
+  host.replaceChildren();
+  if (secaoAtual === "visao") {
+    host.className = "grade";
+    host.append(
+      cartaoPrazos("Próximos prazos", dados.prazos),
+      cartaoPrazos("Atividade recente", dados.atividade),
+    );
+    return;
+  }
+  host.className = "unico";
+  if (secaoAtual === "prazos") {
+    host.append(cartaoPrazos("Prazos e tarefas", dados.prazos));
+  } else if (secaoAtual === "turmas") {
+    host.append(cartaoTabela(
+      "Turmas do semestre",
+      ["Turma", "Código", "Período", "Alunos", "Média"],
+      dados.turmas.map((t) => [t.nome, t.codigo, t.periodo, t.alunos, t.media]),
+    ));
+  } else if (secaoAtual === "avaliacoes") {
+    host.append(cartaoTabela(
+      "Avaliações",
+      ["Aluno", "Atividade", "Nota", "Situação"],
+      dados.avaliacoes.map((a) => [a.aluno, a.atividade, notaComStatus(a.nota, ""), a.situacao]),
+    ));
+  } else if (secaoAtual === "agenda") {
+    host.append(cartaoAgenda(dados.agenda));
+  }
+}
+
+function render() {
+  const dados = DADOS[papelAtual];
+  const secao = SECOES[secaoAtual];
+  $("#avatar").textContent = dados.iniciais;
+  $("#perfilNome").textContent = dados.nome;
+  $("#perfilPapel").textContent = dados.papel;
+  $("#secaoRotulo").textContent = secao.rotulo;
+  $("#titulo").textContent = secaoAtual === "visao" ? dados.saudacao : secao.titulo;
+  $("#subtitulo").textContent = secaoAtual === "visao" ? dados.resumo : secao.resumo;
+  renderKpis(dados);
+  renderCorpo(dados);
+  document.querySelectorAll("#menu button").forEach((botao) => {
+    if (botao.dataset.secao === secaoAtual) botao.setAttribute("aria-current", "page");
+    else botao.removeAttribute("aria-current");
+  });
+  if (!primeiroRender) {
+    $("#anuncio").textContent = `${secao.rotulo} de ${dados.nome}`;
+  }
+  primeiroRender = false;
+}
+
+$("#menu").addEventListener("click", (evento) => {
+  const botao = evento.target.closest("button[data-secao]");
+  if (!botao) return;
+  secaoAtual = botao.dataset.secao;
+  render();
+});
+
+$("#papel").addEventListener("change", (evento) => {
+  papelAtual = evento.target.value;
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
