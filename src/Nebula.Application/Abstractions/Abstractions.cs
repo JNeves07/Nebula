@@ -13,6 +13,8 @@ public interface IApplicationDbContext
 {
     DbSet<Account> Accounts { get; }
     DbSet<RefreshToken> RefreshTokens { get; }
+    DbSet<Plano> Planos { get; }
+    DbSet<Assinatura> Assinaturas { get; }
     DbSet<Course> Courses { get; }
     DbSet<Enrollment> Enrollments { get; }
     DbSet<Listing> Listings { get; }
