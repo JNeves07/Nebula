@@ -14,6 +14,8 @@ public static class DependencyInjection
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
         services.AddScoped<IdentityService>();
+        services.AddScoped<PlanoService>();
+        services.AddScoped<AssinaturaService>();
         services.AddScoped<AcademicService>();
         services.AddScoped<MarketplaceService>();
         services.AddScoped<StudyGroupService>();

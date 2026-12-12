@@ -20,6 +20,8 @@ public sealed class NebulaDbContext : DbContext, IApplicationDbContext
 
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
 
+    public DbSet<Usuario> Usuarios => Set<Usuario>();
+
     public DbSet<Plano> Planos => Set<Plano>();
 
     public DbSet<Assinatura> Assinaturas => Set<Assinatura>();

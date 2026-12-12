@@ -199,6 +199,48 @@ internal sealed class TaskItemConfiguration : IEntityTypeConfiguration<TaskItem>
     }
 }
 
+internal sealed class UsuarioConfiguration : IEntityTypeConfiguration<Usuario>
+{
+    public void Configure(EntityTypeBuilder<Usuario> builder)
+    {
+        builder.ToTable("Usuarios");
+        builder.HasKey(u => u.Id);
+        builder.Property(u => u.Email).HasMaxLength(254).IsRequired();
+        builder.HasIndex(u => u.Email).IsUnique();
+        builder.Property(u => u.Nome).HasMaxLength(120).IsRequired();
+        builder.Property(u => u.Papel).HasMaxLength(30).IsRequired();
+        builder.Property(u => u.Plano).HasMaxLength(30).IsRequired();
+    }
+}
+
+internal sealed class PlanoConfiguration : IEntityTypeConfiguration<Plano>
+{
+    public void Configure(EntityTypeBuilder<Plano> builder)
+    {
+        builder.ToTable("Planos");
+        builder.HasKey(p => p.Id);
+        builder.Property(p => p.Codigo).HasMaxLength(30).IsRequired();
+        builder.HasIndex(p => p.Codigo).IsUnique();
+        builder.Property(p => p.Nome).HasMaxLength(80).IsRequired();
+        builder.Property(p => p.PrecoMensalBRL).HasPrecision(10, 2).IsRequired();
+        builder.Property(p => p.LimiteCursosGratuitos).IsRequired();
+    }
+}
+
+internal sealed class AssinaturaConfiguration : IEntityTypeConfiguration<Assinatura>
+{
+    public void Configure(EntityTypeBuilder<Assinatura> builder)
+    {
+        builder.ToTable("Assinaturas");
+        builder.HasKey(a => a.Id);
+        builder.Property(a => a.PlanoCodigo).HasMaxLength(30).IsRequired();
+        builder.Property(a => a.Status).HasMaxLength(20).IsRequired();
+        builder.Property(a => a.StripeSubId).HasMaxLength(128);
+        builder.HasIndex(a => a.UsuarioId);
+        builder.HasIndex(a => a.StripeSubId).IsUnique().IsRequired(false);
+    }
+}
+
 internal sealed class PlanoConfiguration : IEntityTypeConfiguration<Plano>
 {
     public void Configure(EntityTypeBuilder<Plano> builder)
