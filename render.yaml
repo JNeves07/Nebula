@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: nebula-api
+    env: docker
+    repo: https://github.com/JNeves07/Nebula.git
+    rootDir: src/Nebula.Api
+    dockerfile: Dockerfile
+    envVars:
+      - key: ConnectionStrings__Default
+        fromDatabase:
+          name: nebula-db
+          property: connectionString
+      - key: Jwt__Key
+        generateValue: true
+      - key: Jwt__Issuer
+        value: Nebula
+      - key: Jwt__Audience
+        value: Nebula
+      - key: Security__RequireHttps
+        value: "false"
+      - key: Swagger__Enabled
+        value: "true"
+      - key: Seed__Enabled
+        value: "true"
+      - key: Seed__DemoPassword
+        value: Nebula@123
+databases:
+  - name: nebula-db
+    plan: free
