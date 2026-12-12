@@ -241,30 +241,41 @@ internal sealed class AssinaturaConfiguration : IEntityTypeConfiguration<Assinat
     }
 }
 
-internal sealed class PlanoConfiguration : IEntityTypeConfiguration<Plano>
+internal sealed class CertificadoConfiguration : IEntityTypeConfiguration<Certificado>
 {
-    public void Configure(EntityTypeBuilder<Plano> builder)
+    public void Configure(EntityTypeBuilder<Certificado> builder)
     {
-        builder.ToTable("Planos");
-        builder.HasKey(p => p.Id);
-        builder.Property(p => p.Codigo).HasMaxLength(30).IsRequired();
-        builder.HasIndex(p => p.Codigo).IsUnique();
-        builder.Property(p => p.Nome).HasMaxLength(80).IsRequired();
-        builder.Property(p => p.PrecoMensalBRL).HasPrecision(10, 2).IsRequired();
-        builder.Property(p => p.LimiteCursosGratuitos).IsRequired();
+        builder.ToTable("Certificados");
+        builder.HasKey(c => c.Id);
+        builder.Property(c => c.CodigoHash).HasMaxLength(128).IsRequired();
+        builder.HasIndex(c => c.UsuarioId);
+        builder.HasIndex(c => c.CursoId);
+        builder.HasIndex(c => c.CodigoHash).IsUnique();
     }
 }
 
-internal sealed class AssinaturaConfiguration : IEntityTypeConfiguration<Assinatura>
+internal sealed class ComissaoConfiguration : IEntityTypeConfiguration<Comissao>
 {
-    public void Configure(EntityTypeBuilder<Assinatura> builder)
+    public void Configure(EntityTypeBuilder<Comissao> builder)
     {
-        builder.ToTable("Assinaturas");
-        builder.HasKey(a => a.Id);
-        builder.Property(a => a.PlanoCodigo).HasMaxLength(30).IsRequired();
-        builder.Property(a => a.Status).HasMaxLength(20).IsRequired();
-        builder.Property(a => a.StripeSubId).HasMaxLength(128);
-        builder.HasIndex(a => a.UsuarioId);
-        builder.HasIndex(a => a.StripeSubId).IsUnique().IsRequired(false);
+        builder.ToTable("Comissoes");
+        builder.HasKey(c => c.Id);
+        builder.Property(c => c.Percentual).HasPrecision(5, 2).IsRequired();
+        builder.Property(c => c.ValorVendaCents).IsRequired();
+        builder.Property(c => c.ValorComissaoCents).IsRequired();
+        builder.Property(c => c.Status).HasMaxLength(20).IsRequired();
+        builder.HasIndex(c => c.VendedorId);
+        builder.HasIndex(c => c.ListingId);
+        builder.HasIndex(c => c.Status);
+    }
+}
+
+internal sealed class ComissaoConfigConfiguration : IEntityTypeConfiguration<ComissaoConfig>
+{
+    public void Configure(EntityTypeBuilder<ComissaoConfig> builder)
+    {
+        builder.ToTable("ComissaoConfigs");
+        builder.HasKey(c => c.Categoria);
+        builder.Property(c => c.Percentual).HasPrecision(5, 2).IsRequired();
     }
 }

@@ -22,9 +22,15 @@ public sealed class NebulaDbContext : DbContext, IApplicationDbContext
 
     public DbSet<Usuario> Usuarios => Set<Usuario>();
 
+    public DbSet<Certificado> Certificados => Set<Certificado>();
+
+    public DbSet<Comissao> Comissoes => Set<Comissao>();
+
     public DbSet<Plano> Planos => Set<Plano>();
 
     public DbSet<Assinatura> Assinaturas => Set<Assinatura>();
+
+    public DbSet<ComissaoConfig> ComissaoConfigs => Set<ComissaoConfig>();
 
     public DbSet<Course> Courses => Set<Course>();
 
